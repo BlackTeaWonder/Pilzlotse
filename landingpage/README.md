@@ -6,7 +6,7 @@ Fake-Door-Landingpage für das Hochschulprojekt (Inno/EP): Sie testet, ob Einste
 
 ## Inhalt
 
-- `index.html` – die komplette Seite in einer Datei (Schriften, Kartenbibliothek Leaflet 1.9.4 und Geodaten eingebettet). Stand: v17 vom 28.11.2026 (Warteliste über Brevo). v16 vom 25.11.2026 (Name: Pilzlotse, vorher Waldlotse; Logo B „Pilz-Pin“ aus dem Branding-Set). Neu seit v10: Hinweis, dass die Handy-Vorschau klickbar ist, Umfrage deutlicher hervorgehoben, Lernen als Übersicht (Kapitel, Meine Lesezeichen, Meine Bücher, Wissensgraph), Pilz-Notruf mit Warndreieck nur unter Beratung. Auf dem Handy öffnet „App im Vollbild ansehen“ die Vorschau randlos wie eine App; „Schließen“ oben rechts, Zurück-Geste oder Escape beenden sie.
+- `index.html` – die komplette Seite in einer Datei (Schriften, Kartenbibliothek Leaflet 1.9.4 und Geodaten eingebettet). Stand: v18 vom 01.12.2026 (Sicherheitshinweis „Iss niemals Pilze, die nicht … vor Ort geprüft wurden“ in Sicherheit, FAQ, Impressum und Klickdummy; Notfall-Box; Formulierungen ohne Sicherheitsversprechen). v17 vom 28.11.2026 (Warteliste über Brevo). v16 vom 25.11.2026 (Name: Pilzlotse, vorher Waldlotse; Logo B „Pilz-Pin“ aus dem Branding-Set). Neu seit v10: Hinweis, dass die Handy-Vorschau klickbar ist, Umfrage deutlicher hervorgehoben, Lernen als Übersicht (Kapitel, Meine Lesezeichen, Meine Bücher, Wissensgraph), Pilz-Notruf mit Warndreieck nur unter Beratung. Auf dem Handy öffnet „App im Vollbild ansehen“ die Vorschau randlos wie eine App; „Schließen“ oben rechts, Zurück-Geste oder Escape beenden sie.
 
 ## Warteliste und Zählung
 

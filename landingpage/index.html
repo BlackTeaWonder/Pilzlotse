@@ -125,6 +125,13 @@ section{padding:100px 0}
 .pill{display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;border:1.5px solid var(--lime);color:var(--lime);font-size:13.5px;font-weight:700}
 .book .foot{font-size:12.5px;color:var(--soft);margin-top:12px}
 .safe .num{background:var(--rust);color:#FBE9DD;border:0;width:36px;height:36px;font-size:15px}
+/* v18: Sicherheitshinweis und Notfall-Box */
+.safe .li p b{color:#F6C9BC}
+.sos{margin-top:30px;border:1px solid rgba(232,130,107,.4);background:rgba(232,130,107,.08);border-radius:var(--r2);padding:22px 24px}
+.sos h3{font-size:19px;margin-bottom:8px;color:#F6C9BC}
+.sos p{font-size:15px;color:var(--text);margin-top:6px}
+.sos ul{margin:10px 0 0 18px;font-size:15px;color:var(--text);line-height:1.55}
+.sos a{color:var(--lime);font-weight:700;white-space:nowrap}
 .survey{background:linear-gradient(135deg,#17261C,#101912);border:1px solid var(--line);border-radius:var(--r2);padding:40px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
 .survey h2{font-size:clamp(26px,2.8vw,34px);margin:8px 0 10px}
 .survey p{color:var(--text);max-width:600px}
@@ -1377,7 +1384,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <div class="phone-col" id="phoneHome">
         <p class="ph-badge"><span class="dot" aria-hidden="true"></span>Interaktive Vorschau – klick dich durch</p>
         <div class="phone" id="phone"><div class="screen"><div class="app" id="app" aria-label="Klickbare Vorschau der Pilzlotse-App"></div></div></div>
-        <p class="ph-cap"><b>Alles im Handy ist klickbar:</b> Kapitel lesen, Wald finden, Route planen, Funde eintragen – bis zur Pilzberatung.</p>
+        <p class="ph-cap"><b>Alles im Handy ist klickbar:</b> Kapitel lesen, Wald finden, Route planen, Funde eintragen – bis zur Pilzberatung.<br><small>Vorschau mit Beispielinhalten, keine Bestimmungshilfe.</small></p>
         <button type="button" class="btn btn-ghost demo-cta" data-demo-open>▶ App im Vollbild ausprobieren</button>
       </div>
     </div>
@@ -1433,11 +1440,21 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <span class="eyebrow dim">Sicherheit</span>
       <h2 class="h2">Lernen ja, raten nein</h2>
       <p class="intro">Pilzlotse hilft dir beim Entdecken und Lernen. Ob ein Pilz essbar ist, sagt dir die App nie. Das entscheidet immer eine Pilzsachverständige oder ein Pilzsachverständiger.</p>
+      <div class="sos" id="notfall">
+        <h3>Verdacht auf Pilzvergiftung?</h3>
+        <p>Bei schweren Beschwerden sofort <a href="tel:112">112</a>. Sonst den Giftnotruf Baden-Württemberg: <a href="tel:+4976119240">0761 19240</a> (rund um die Uhr).</p>
+        <ul>
+          <li>Pilzreste, Putzabfälle oder Erbrochenes aufheben und mitnehmen.</li>
+          <li>Kein Erbrechen herbeiführen, keine Hausmittel wie Milch oder Salzwasser.</li>
+          <li>Beschwerden können erst viele Stunden nach dem Essen beginnen. Gerade das kann auf eine gefährliche Vergiftung hindeuten.</li>
+        </ul>
+      </div>
     </div>
     <div class="list" style="margin-top:8px">
-      <div class="li"><span class="num">1</span><div><h3>Keine Aussage zur Essbarkeit</h3><p>Die App ordnet Merkmale ein und erklärt sie. Ein Urteil über den Speisewert gibt es nicht.</p></div></div>
-      <div class="li"><span class="num">2</span><div><h3>Pilzberatung als fester letzter Schritt</h3><p>Pilzlotse zeigt dir, wo die nächste Pilzberatung ist.</p></div></div>
-      <div class="li"><span class="num">3</span><div><h3>Deine Fundorte bleiben deine</h3><p>Funde und Fotos werden nicht veröffentlicht.</p></div></div>
+      <div class="li"><span class="num">1</span><div><h3>Keine App kann Pilze sicher bestimmen</h3><p>Viele Speisepilze haben giftige Doppelgänger, und manche Merkmale erkennt man nur mit Mikroskop, Geruch oder Erfahrung. <b>Iss niemals Pilze, die nicht von einer Pilzsachverständigen oder einem Pilzsachverständigen vor Ort geprüft wurden.</b> Inhalte in Pilzlotse dienen dem Lernen, nicht der Bestimmung.</p></div></div>
+      <div class="li"><span class="num">2</span><div><h3>Keine Aussage zur Essbarkeit</h3><p>Die App ordnet Merkmale ein und erklärt sie. Ein Urteil über den Speisewert gibt es nicht.</p></div></div>
+      <div class="li"><span class="num">3</span><div><h3>Pilzberatung als fester letzter Schritt</h3><p>Pilzlotse zeigt dir, wo die nächste Pilzberatung ist.</p></div></div>
+      <div class="li"><span class="num">4</span><div><h3>Deine Fundorte bleiben deine</h3><p>Funde und Fotos werden nicht veröffentlicht.</p></div></div>
     </div>
   </div>
 </section>
@@ -1446,7 +1463,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <div class="wrap">
     <span class="eyebrow dim">Preise</span>
     <h2 class="h2">Kostenlos starten.<br>Tiefer lernen, wenn du willst.</h2>
-    <p class="intro">Alles, was mit deiner Sicherheit zu tun hat, bleibt immer kostenlos. Vertiefende Kapitel aus Partnerbüchern kannst du einzeln freischalten oder für die ganze Saison.</p>
+    <p class="intro">Grundregeln, Warnungen vor Doppelgängern und Notfall-Infos bleiben immer kostenlos. Vertiefende Kapitel aus Partnerbüchern kannst du einzeln freischalten oder für die ganze Saison.</p>
     <div class="prices">
       <div class="pcard" data-plan="kostenlos"><h3>Erste Tour</h3><div class="amt">0 €</div>
         <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Geführte erste Tour mit Checkliste</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Grundregeln und Kapitel „Röhrlinge“</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Karte mit Sammelhinweisen und Pilzberatungen</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Notfall-Infos, auch offline</span></li></ul>
@@ -1483,8 +1500,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <span class="eyebrow dim">Fragen</span>
       <h2 class="h2" style="margin-bottom:26px">Häufige Fragen</h2>
       <details><summary>Wann kann ich Pilzlotse nutzen?</summary><p>Pilzlotse entsteht gerade als Studienprojekt an der Hochschule Karlsruhe. Wer auf der Warteliste steht, erfährt als Erstes, wann es eine Testversion gibt.</p></details>
-      <details><summary>Woher kommen die Lerninhalte?</summary><p>Die Inhalte sollen auf bewährten Pilzbüchern aufbauen, in Zusammenarbeit mit Verlagen und Pilzsachverständigen, die selbst Bücher geschrieben haben. Wir schreiben also keine eigenen Bestimmungstexte, sondern bringen geprüftes Fachwissen in die App.</p></details>
-      <details><summary>Was kostet die App?</summary><p>Die erste Tour und alle Sicherheitsinhalte sollen kostenlos sein. Vertiefende Kapitel aus Partnerbüchern soll es einzeln für 2 € oder im Saisonpass für 20 € pro Saison geben, ohne automatische Verlängerung. Die Preise sind ein Entwurf; noch kann man nichts kaufen. Mehr unter <a href="#preise">Preise</a>.</p></details>
+      <details><summary>Sagt mir Pilzlotse, ob ein Pilz essbar ist?</summary><p>Nein, und das ist Absicht. Pilzlotse erklärt Merkmale und zeigt dir den Weg zur nächsten Pilzberatung. Die Entscheidung über den Speisewert trifft immer eine Fachperson, die den Pilz selbst in der Hand hat. Iss niemals Pilze, die nicht von einer Pilzsachverständigen oder einem Pilzsachverständigen vor Ort geprüft wurden.</p></details>
+      <details><summary>Woher kommen die Lerninhalte?</summary><p>Die Inhalte sollen auf bewährten Pilzbüchern aufbauen, in Zusammenarbeit mit Verlagen und Pilzsachverständigen, die selbst Bücher geschrieben haben. Wir schreiben also keine eigenen Bestimmungstexte, sondern bringen Fachwissen aus diesen Büchern in die App.</p></details>
+      <details><summary>Was kostet die App?</summary><p>Die erste Tour, die Grundregeln und die Notfall-Infos sollen kostenlos sein. Vertiefende Kapitel aus Partnerbüchern soll es einzeln für 2 € oder im Saisonpass für 20 € pro Saison geben, ohne automatische Verlängerung. Die Preise sind ein Entwurf; noch kann man nichts kaufen. Mehr unter <a href="#preise">Preise</a>.</p></details>
       <details><summary>Brauche ich Vorwissen?</summary><p>Nein. Pilzlotse ist für Menschen gedacht, die noch nie oder nur selten Pilze gesammelt haben.</p></details>
       <details data-survey><summary>Was hat es mit der Umfrage auf sich?</summary><p>Mit der Umfrage finden wir heraus, wie Menschen ins Pilzesammeln einsteigen und was ihnen dabei fehlt. Sie ist anonym, dauert rund 10 Minuten und läuft über <span data-survey-provider>Google Forms</span>. Die Umfrage ist unabhängig von der Warteliste: Du kannst das eine ohne das andere machen.</p></details>
       <details><summary>Was passiert mit meiner E-Mail-Adresse?</summary><p>Wir nutzen sie nur, um dich über Pilzlotse zu informieren, und löschen sie nach Abschluss des Projekts. Abmelden kannst du dich jederzeit über den Link in jeder Mail. Details stehen im <button type="button" class="linkbtn" data-dialog="datenschutz" style="background:none;border:0;padding:0;color:var(--lime);text-decoration:underline;font:inherit">Datenschutzhinweis</button>.</p></details>
@@ -1504,7 +1522,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 <footer>
   <div class="wrap">
-    <p>Pilzlotse ist ein Studienprojekt an der Hochschule Karlsruhe, Wintersemester 2026/27.<br>Bei Verdacht auf eine Pilzvergiftung: Giftnotruf deines Bundeslandes oder 112.</p>
+    <p>Pilzlotse ist ein Studienprojekt an der Hochschule Karlsruhe, Wintersemester 2026/27.<br>Bei Verdacht auf eine Pilzvergiftung: 112 oder der Giftnotruf deines Bundeslandes (Baden-Württemberg: 0761 19240).</p>
     <nav aria-label="Rechtliches"><button type="button" data-dialog="impressum">Impressum</button><button type="button" data-dialog="datenschutz">Datenschutz</button></nav>
   </div>
 </footer>
@@ -1710,7 +1728,10 @@ function legalBlock() {
 const DIALOGS = {
   impressum: () => ['Impressum', `<h3>Angaben gemäß § 5 DDG</h3>${legalBlock()}
     <h3>Verantwortlich für den Inhalt</h3>${legalBlock()}
-    <h3>Hinweis</h3><p>Pilzlotse ist ein Studienprojekt im Modul Innovationsmanagement und Entrepreneurship des Masterstudiengangs Wirtschaftsinformatik an der Hochschule Karlsruhe, Wintersemester 2026/27. Die App ist in Entwicklung, es wird nichts verkauft. Diese Seite dient dazu, das Interesse an der Idee und an möglichen Preisen zu erfahren.</p>`],
+    <h3>Hinweis</h3><p>Pilzlotse ist ein Studienprojekt im Modul Innovationsmanagement und Entrepreneurship des Masterstudiengangs Wirtschaftsinformatik an der Hochschule Karlsruhe, Wintersemester 2026/27. Die App ist in Entwicklung, es wird nichts verkauft. Diese Seite dient dazu, das Interesse an der Idee und an möglichen Preisen zu erfahren.</p>
+    <h3>Haftungsausschluss</h3><p>Die Inhalte von Pilzlotse und der App-Vorschau werden sorgfältig erstellt, ersetzen aber keine Pilzberatung. Sie sind keine Grundlage für die Entscheidung, ob ein Pilz essbar ist. Iss niemals Pilze, die nicht von einer Pilzsachverständigen oder einem Pilzsachverständigen vor Ort geprüft wurden.</p>
+    <p>Wir übernehmen keine Gewähr für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte. Eine Haftung für Schäden, die aus der Nutzung der Inhalte entstehen, ist ausgeschlossen, soweit das gesetzlich zulässig ist. Das gilt nicht für Schäden aus der Verletzung von Leben, Körper oder Gesundheit sowie bei Vorsatz und grober Fahrlässigkeit; hier haften wir nach den gesetzlichen Vorschriften.</p>
+    <h3>Links zu anderen Seiten</h3><p>Für die Inhalte externer Seiten, auf die wir verlinken, sind allein deren Betreiber verantwortlich. Zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar.</p>`],
   datenschutz: () => {
     const w = CONFIG.waitlist;
     return ['Datenschutzhinweis', `${TEST ? '<p class="warn">Entwurf: vor der Veröffentlichung mit den tatsächlich genutzten Diensten abgleichen und prüfen lassen.</p>' : ''}
@@ -2063,7 +2084,7 @@ const D = {
     { id:'k3', nr:3, t:'Die gefährlichsten Doppelgänger', min:6, tags:['Sicherheit','kostenlos'], prev:1 }
   ],
   rules:[
-    'Nimm nur mit, was du sicher kennst – und bring alles Unsichere zur Pilzberatung.',
+    'Iss niemals Pilze, die nicht von einer Pilzsachverständigen oder einem Pilzsachverständigen vor Ort geprüft wurden.',
     'Nimm Pilze ganz mit, mit Stiel. Halte unsichere Funde getrennt.',
     'Sammle in geringen Mengen für dich selbst. In Schutzgebieten gelten eigene Regeln.',
     'Ein Korb statt einer Plastiktüte: So bleiben Pilze frisch.',
@@ -2170,7 +2191,7 @@ const V = {
       <div class="gap">${STEPS.map(([title],i)=>`<button class="step${d[i]?' done':''}${i===cur?' cur':''}" data-d="step:${i}"><span class="n">${d[i]?di('check'):i+1}</span><span class="tx"><b>${title}</b><span>${stepSub(i)}</span>${i===cur?'<span class="go">Jetzt dran</span>':''}</span>${di('right')}</button>`).join('')}</div>
       <p class="lbl">Vor dem Losgehen</p>
       <button class="row2" data-d="go:check"><span class="ic">${di('basket')}</span><span class="tx"><b>Checkliste</b><span>${n} von ${t} erledigt</span><span class="prog" style="display:block"><i style="width:${n/t*100}%"></i></span></span>${di('right')}</button>
-      <div class="ban ok" style="margin-top:12px">${di('shield')}<span>Pilzlotse sagt dir nie, ob ein Pilz essbar ist. Das entscheidet eine Fachperson bei der Pilzberatung.</span></div>
+      <div class="ban ok" style="margin-top:12px">${di('shield')}<span>Pilzlotse sagt dir nie, ob ein Pilz essbar ist. <b>Iss niemals Pilze, die nicht von einer Pilzsachverständigen oder einem Pilzsachverständigen vor Ort geprüft wurden.</b></span></div>
     </div>`;
   },
 
@@ -2240,7 +2261,7 @@ const V = {
   kapitel(){
     if(DS.ch==='k0'){
       return hd('Die 5 Grundregeln','Kapitel 0 · Sicherheit · kostenlos',1)+`<div class="bd"><div class="page"><span class="tag" style="align-self:flex-start">${di('cloud').replace('<svg','<svg style="width:11px;height:11px"')} immer offline verfügbar</span>
-        <div class="rules">${D.rules.map((r,i)=>`<div class="rule"><span class="n">${i+1}</span><span>${r}</span></div>`).join('')}</div></div>
+        <div class="rules">${D.rules.map((r,i)=>`<div class="rule"><span class="n">${i+1}</span><span${i===0?' style="font-weight:700;color:#F6C9BC"':''}>${r}</span></div>`).join('')}</div></div>
         <p class="note">Beispielinhalt · fachliche Prüfung ausstehend</p></div>
         <div class="foot">${DS.learned.k0 ? `<button class="abtn" data-d="ch:k1">Weiter mit Kapitel 1: Röhrlinge ${di('right')}</button>` : `<button class="abtn" data-d="k0done">Verstanden ${di('check')}</button>`}</div>`;
     }
@@ -2432,7 +2453,8 @@ const V = {
     const a=advList();
     return hd('Pilzberatung','In deiner Nähe')+`<div class="bd gap">
       <button class="row2 sosrow" data-d="sheet:notfall" aria-label="Pilz-Notruf: Giftnotruf und 112">${di('notruf')}<span class="tx"><b>Pilz-Notruf</b><span>Giftnotruf · 112</span></span>${di('right')}</button>
-      <div class="hi"><h3>Fachleute prüfen deine Funde</h3><div class="muted" style="margin-top:2px">Pilzsachverständige sehen sich deine Funde vor Ort an – meist kostenlos. Bring sie ganz und getrennt mit.</div></div>
+      <p class="muted" style="font-size:11.5px;line-height:1.4;margin:0 2px">Pilzsachverständige prüfen deine Funde vor Ort, meist kostenlos. Bring sie ganz und getrennt mit.</p>
+      <div class="ban gef">${di('alert')}<span><b>Iss niemals Pilze, die nicht von einer Pilzsachverständigen oder einem Pilzsachverständigen vor Ort geprüft wurden.</b> Fotos, Apps oder Bekannte ersetzen diese Prüfung nicht.</span></div>
       <div class="chipr" role="group" aria-label="Filter">${[['heute','Heute'],['woche','Diese Woche'],['alle','Alle']].map(([k,l])=>`<button class="chp${DS.advF===k?' on':''}" data-d="advf:${k}" aria-pressed="${DS.advF===k}">${l}</button>`).join('')}</div>
       ${a.map(x=>`<button class="row2" data-d="advice:${x.id}"><span class="ic">${di('exp')}</span><span class="tx"><b>${x.n}</b><span>${x.o} · ${x.km} km</span><span class="tag${x.w==='heute'?'':' o'}">${di('clock')} ${x.t}</span></span>${di('right')}</button>`).join('')}
       <div class="card"><b>Mehr Beratungsstellen</b><div class="muted" style="margin:2px 0 8px">Die Deutsche Gesellschaft für Mykologie listet Pilzsachverständige nach Postleitzahl.</div><button class="abtn s" data-d="toast:Öffnet die Suche der DGfM im Browser (Simulation).">Bei der DGfM suchen ${di('ext')}</button></div>
@@ -2464,7 +2486,7 @@ const V = {
       <div class="hi"><span class="muted">Nächste Beratung · ${a.km} km</span><h3>${a.n}</h3><div style="color:var(--lime);font-weight:700;margin-top:4px">${a.t}</div>
         <div style="display:flex;gap:8px;margin-top:10px"><button class="abtn sm" data-d="toast:Route zur Pilzberatung startet (Simulation).">${di('nav')} Route</button><button class="abtn sm s" data-d="tab:beratung">Alle Stellen</button></div></div>
       <div class="card"><b>So bringst du deine Funde mit</b>${D.bring.map(t=>`<div style="display:flex;gap:8px;margin-top:6px"><span style="color:var(--lime);width:16px;flex:none">${di('check')}</span><span>${t}</span></div>`).join('')}</div>
-      <div class="ban gef">${di('alert')}<span>Bitte iss nichts davon, bevor eine Fachperson es angesehen hat.</span></div></div>
+      <div class="ban gef">${di('alert')}<span><b>Iss niemals Pilze, die nicht von einer Pilzsachverständigen oder einem Pilzsachverständigen vor Ort geprüft wurden.</b></span></div></div>
       <div class="foot"><div class="gap" style="gap:6px"><button class="abtn" data-d="advdone">${di('check')} Beratung erledigt</button><button class="abtn t" data-d="advlater">Später – Tour offen lassen</button></div></div>`;
   },
 
@@ -2495,6 +2517,7 @@ const SH = {
     return `<h3 class="nth"><span class="nti">${di('notruf')}</span>Pilz-Notruf</h3><p class="muted" style="margin:4px 0 12px">Bei Beschwerden nach einer Pilzmahlzeit sofort anrufen. Bewahre Pilzreste und Putzabfälle auf.</p>
       <div class="gap"><button class="abtn red" data-d="toast:In der App startet hier der Anruf (Simulation).">${di('phone')} 112 – bei Lebensgefahr</button>
       <button class="abtn s" data-d="toast:In der App startet hier der Anruf (Simulation).">${di('phone')} Giftnotruf Freiburg: 0761 19240</button>
+      <div class="card"><b>Bis Hilfe da ist</b><div class="muted" style="margin-top:4px;line-height:1.5">Kein Erbrechen herbeiführen, keine Hausmittel wie Milch oder Salzwasser. Beschwerden können erst viele Stunden nach dem Essen beginnen.</div></div>
       <span class="tag" style="align-self:flex-start">offline verfügbar · immer kostenlos</span></div>`;
   },
   spick(){
