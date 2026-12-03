@@ -1399,7 +1399,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <p class="intro">Kein Vorwissen nötig. Du gehst die Schritte der Reihe nach durch und hakst sie ab.</p>
     <div class="cards5">
       <div class="scard"><span class="num">1</span><h3>Grundlagen und Pilze kennenlernen</h3><p>Du startest mit den Grundregeln und einem Kapitel aus einem bewährten Pilzbuch, zum Beispiel zu Röhrlingen.</p></div>
-      <div class="scard"><span class="num">2</span><h3>Passenden Wald finden</h3><p>Waldstücke in deiner Nähe, in denen die Pilze aus deinem Kapitel wachsen, mit Hinweisen, wo du sammeln darfst.</p></div>
+      <div class="scard"><span class="num">2</span><h3>Passenden Wald finden</h3><p>Waldstücke in deiner Nähe, in denen die Pilze aus deinem Kapitel wachsen, mit Hinweisen zu Schutzgebieten und Sammelregeln.</p></div>
       <div class="scard"><span class="num">3</span><h3>Route planen</h3><p>Parkplatz und Rundweg, passend zu deiner Zeit. Offline gespeichert, denn im Wald gibt es oft kein Netz.</p></div>
       <div class="scard"><span class="num">4</span><h3>Pilze entdecken</h3><p>Unterwegs Pilze finden, fotografieren und Lesezeichen zu passenden Buchstellen setzen. Deine Funde bleiben privat.</p></div>
       <div class="scard last"><span class="num">5</span><h3>Zur Pilzberatung</h3><p>Jede Tour endet mit dem Weg zur nächsten Pilzberatung, wo Fachleute deine Funde vor Ort prüfen.</p></div>
@@ -1584,7 +1584,7 @@ const CONFIG = {
   surveyProvider: 'Google Forms (Google Ireland Limited, Dublin)',
   waitlist: {
     endpoint: 'https://93ee6f78.sibforms.com/serve/MUIFAIfXC-N_sJkK6yywCIBxsnqS_wRujnUyhu9a1n4fI8Wyx-ghh3hwV8U255D60E_cHQf0HcdjW0ANhZgDcvFaInyG6BqezkwpDR7uygilaUV3lnEY5iGaOtJDXXSEZtkPxo7Tj0hETZSEitKJm5s0U_O4Di32K9UPWgA5TfhcputSkMRhK1k2Ubzo7S9dEUaaRzaLYOqmXdy2Qg==',
-    fields: { email: 'EMAIL', group: 'GRUPPE', ref: 'KANAL', plan: 'TARIF', wtp: 'ZAHLUNGSBEREITSCHAFTZAHLUNGSBEREITSCHAFT' },
+    fields: { email: 'EMAIL', group: 'GRUPPE', ref: 'KANAL', plan: 'TARIF', wtp: 'ZAHLUNGSBEREITSCHAFT' },
     extra: { email_address_check: '', locale: 'de', html_type: 'simple' },
     provider: 'Brevo (Brevo GmbH, Berlin)',
     sender: 'hallo@pilzlotse.de',
@@ -1962,7 +1962,7 @@ function lmPopup(ll){
   const {h,wr}=hitsAt(ll.lat,ll.lng);
   const verb=h.some(x=>VERBOTEN.has(x.a));
   const rows=h.map(x=>`<div class="pr"><span>${x.i}</span><span class="pn">${x.n}</span>${VERBOTEN.has(x.a)?`<span class="pa v">${x.a}<br>🚫 Pilze sammeln verboten</span>`:`<span class="pa">${x.a}</span>`}</div>`).join('');
-  const block = h.length ? `<div class="pb ${verb?'v':''}"><b>${verb?'🚫':'🛡️'} Aktive Schutzgebiete</b>${rows}</div>` : `<div class="pb ok"><b>✅ Kein Schutzgebiet an dieser Stelle</b><div class="pr"><span class="pn">Pilze in geringen Mengen für dich selbst sammeln ist erlaubt.</span></div></div>`;
+  const block = h.length ? `<div class="pb ${verb?'v':''}"><b>${verb?'🚫':'🛡️'} Aktive Schutzgebiete</b>${rows}</div>` : `<div class="pb ok"><b>ℹ️ Laut Schutzgebietsdaten kein Schutzgebiet</b><div class="pr"><span class="pn">Kleine Mengen für den eigenen Bedarf sind dann meist erlaubt. Vor Ort gelten Schilder und Regeln.<br><small>Quelle: Landesdaten BW · Stand: Demo · keine Rechtsberatung</small></span></div></div>`;
   const wrb = wr ? `<div class="pb w"><b>🌲 ${waldBaumart(wr.t)}</b><div class="pr"><span class="pn">${wr.t||''}${wr.k?` · ${WR_KAT[wr.k]||wr.k}`:''}</span></div></div>` : '';
   const ort = ll.lat>48.546 ? 'Schönbuch' : 'Tübingen';
   const div=document.createElement('div'); div.className='lpop';
@@ -2065,14 +2065,14 @@ const D = {
   forests:{
     hagelloch:{ n:'Schönbuch bei Hagelloch', km:4, typ:'Mischwald mit Buchen, Eichen und Fichten', st:'ok', park:'Wanderparkplatz Bogentor, Hagelloch', fitTag:'Passt zu Kapitel 1: Röhrlinge', hab:[['Bäume','Buche, Eiche, Fichte'],['Boden','eher sauer, pH ca. 4,5'],['Höhe','400–500 m'],['Feuchte','mittel, Bäche im Tal']],
       fit:'Passt zu deinem Kapitel: Röhrlinge wachsen gern bei Buchen, Eichen und Fichten.',
-      txt:'An dieser Stelle zeigt die Karte kein Schutzgebiet. Du darfst Pilze in geringen Mengen für dich selbst sammeln.', zones:[] },
+      txt:'Laut Schutzgebietsdaten liegt hier kein Schutzgebiet. Kleine Mengen für den eigenen Bedarf sind dann meist erlaubt. Vor Ort gelten Schilder und Regeln.', zones:[] },
     goldersbach:{ n:'Goldersbachtal bei Bebenhausen', km:4, typ:'Laubwald am Bach', st:'lim', park:'Ausweichparkplatz Bebenhausen', fitTag:'Passt zu Kapitel 1: Röhrlinge', hab:[['Bäume','Erle, Esche, Buche'],['Boden','feucht, pH ca. 5,5'],['Höhe','350–480 m'],['Feuchte','hoch, am Bach']],
       fit:'Auch hier kannst du Röhrlinge finden.',
       txt:'Der Wald grenzt an den Bannwald „Steinriegelhang“ (rote Fläche). Dort ist Pilze sammeln verboten. Bleib außerhalb der roten Fläche.', zones:[['Steinriegelhang','Bannwald',1]] },
     steinriegel:{ n:'Bannwald Steinriegelhang', km:3, typ:'Bannwald, der Wald bleibt sich selbst überlassen', st:'ban', park:'Parkplatz Heuberger Tor', fit:'', fitTag:'', hab:[['Bäume','Buche, Eiche, viel Totholz'],['Boden','eher sauer, pH ca. 4,5'],['Höhe','400–490 m'],['Schutz','Bannwald, kein Sammeln']],
       txt:'In einem Bannwald darf sich der Wald ungestört entwickeln. Laut Schutzgebietsdaten ist Pilze sammeln hier verboten.', zones:[['Steinriegelhang','Bannwald',1]], alt:'hagelloch' }
   },
-  stl:{ ok:['ok','check','Sammeln erlaubt'], lim:['lim','alert','Eingeschränkt'], ban:['ban','ban','Sammeln verboten'] },
+  stl:{ ok:['ok','check','Kein Schutzgebiet'], lim:['lim','alert','Eingeschränkt'], ban:['ban','ban','Sammeln verboten'] },
   routes:[
     { id:'r1', start:'hagelloch', n:'Schönbuch-Runde', km:'8,4', min:110, hm:224, prot:0, rec:1, hint:'Gut für die erste Tour: Die Runde führt über Forst- und Wanderwege und bleibt außerhalb von Schutzgebieten. Im Osten geht sie dicht am Bannwald Steinriegelhang vorbei – dort nicht sammeln.' },
     { id:'r2', start:'goldersbach', n:'Steinriegel-Runde', km:'7,7', min:100, hm:225, prot:12, ban:1, hint:'Knapp 1 km der Runde führt durch den Bannwald Steinriegelhang. Dort ist Pilze sammeln verboten. Für die erste Tour nicht empfohlen.' }
@@ -2085,7 +2085,7 @@ const D = {
   ],
   rules:[
     'Iss niemals Pilze, die nicht von einer Pilzsachverständigen oder einem Pilzsachverständigen vor Ort geprüft wurden.',
-    'Nimm Pilze ganz mit, mit Stiel. Halte unsichere Funde getrennt.',
+    'Nimm Pilze ganz mit, mit Stiel. Pack unsichere Funde einzeln, getrennt von den anderen.',
     'Sammle in geringen Mengen für dich selbst. In Schutzgebieten gelten eigene Regeln.',
     'Ein Korb statt einer Plastiktüte: So bleiben Pilze frisch.',
     'Keine App und kein Foto ersetzen den Blick einer Fachperson.'
@@ -2107,7 +2107,7 @@ const D = {
     { id:'a3', n:'Pilzberatung Talstadt', o:'Volkshochschule', km:21, w:'woche', t:'Mi, 18–19:30 Uhr', addr:'Schulweg 12, Talstadt' },
     { id:'a4', n:'Pilzverein Hügelland', o:'Beratungsabend im Vereinsheim', km:34, w:'spaeter', t:'Do, 19–20 Uhr (bis Ende Nov.)', addr:'Vereinsheim, Hügelland' }
   ],
-  bring:['Ganze Pilze, mit Stiel','Nach Sorten getrennt','Im Korb, nicht in Plastik','Bis dahin kühl lagern']
+  bring:['Ganze Pilze, mit Stiel','Jede Sorte einzeln verpackt','Im Korb, nicht in Plastik','Bis dahin kühl lagern']
 };
 const STEPS = [
   ['Grundlagen und Pilze kennenlernen','Grundregeln und Kapitel Röhrlinge'],
@@ -2453,7 +2453,7 @@ const V = {
     const a=advList();
     return hd('Pilzberatung','In deiner Nähe')+`<div class="bd gap">
       <button class="row2 sosrow" data-d="sheet:notfall" aria-label="Pilz-Notruf: Giftnotruf und 112">${di('notruf')}<span class="tx"><b>Pilz-Notruf</b><span>Giftnotruf · 112</span></span>${di('right')}</button>
-      <p class="muted" style="font-size:11.5px;line-height:1.4;margin:0 2px">Pilzsachverständige prüfen deine Funde vor Ort, meist kostenlos. Bring sie ganz und getrennt mit.</p>
+      <p class="muted" style="font-size:11.5px;line-height:1.4;margin:0 2px">Pilzsachverständige prüfen deine Funde vor Ort, meist kostenlos. Bring sie ganz mit, jede Sorte einzeln verpackt.</p>
       <div class="ban gef">${di('alert')}<span><b>Iss niemals Pilze, die nicht von einer Pilzsachverständigen oder einem Pilzsachverständigen vor Ort geprüft wurden.</b> Fotos, Apps oder Bekannte ersetzen diese Prüfung nicht.</span></div>
       <div class="chipr" role="group" aria-label="Filter">${[['heute','Heute'],['woche','Diese Woche'],['alle','Alle']].map(([k,l])=>`<button class="chp${DS.advF===k?' on':''}" data-d="advf:${k}" aria-pressed="${DS.advF===k}">${l}</button>`).join('')}</div>
       ${a.map(x=>`<button class="row2" data-d="advice:${x.id}"><span class="ic">${di('exp')}</span><span class="tx"><b>${x.n}</b><span>${x.o} · ${x.km} km</span><span class="tag${x.w==='heute'?'':' o'}">${di('clock')} ${x.t}</span></span>${di('right')}</button>`).join('')}
@@ -2509,7 +2509,7 @@ const SH = {
     const id=DS.arg, f=D.forests[id];
     return `<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><h3>${f.n}</h3><p class="muted">${f.km} km · ${f.typ}</p></div>${stChip(f.st)}</div>
       <div class="gap" style="margin-top:12px">${HAB(f)}${f.fit?`<div class="ban ok">${di('book')}<span>${f.fit}</span></div>`:''}
-      <div class="card" style="border-left:4px solid ${f.st==='ok'?'var(--lime)':f.st==='lim'?'var(--num)':'#E8826B'}"><span class="muted">Darf ich hier sammeln?</span><p style="margin-top:4px">${f.txt}</p>${f.zones.length?f.zones.map(([zn,za,zv])=>`<p style="margin-top:6px;font-size:12.5px"><b>${za} „${zn}“</b>${zv?' · <span style="color:#F0A08C">Pilze sammeln verboten</span>':''}</p>`).join(''):'<p style="margin-top:6px;font-size:12.5px;color:var(--lime)"><b>Kein Schutzgebiet an dieser Stelle</b></p>'}<p class="muted" style="margin-top:6px;font-size:11px">Hinweis, keine Rechtsberatung · Quelle: Schutzgebietsdaten der Länder · Stand: Demo</p></div>
+      <div class="card" style="border-left:4px solid ${f.st==='ok'?'var(--lime)':f.st==='lim'?'var(--num)':'#E8826B'}"><span class="muted">Darf ich hier sammeln?</span><p style="margin-top:4px">${f.txt}</p>${f.zones.length?f.zones.map(([zn,za,zv])=>`<p style="margin-top:6px;font-size:12.5px"><b>${za} „${zn}“</b>${zv?' · <span style="color:#F0A08C">Pilze sammeln verboten</span>':''}</p>`).join(''):''}<p class="muted" style="margin-top:6px;font-size:11px">Hinweis, keine Rechtsberatung · Quelle: Schutzgebietsdaten der Länder · Stand: Demo</p></div>
       ${f.st==='ban' ? `<button class="abtn" disabled>Diesen Wald wählen</button><button class="abtn s" data-d="forest:${f.alt}">Ähnlicher Wald in der Nähe: ${D.forests[f.alt].n}</button>`
         : `<button class="abtn" data-d="pickforest:${id}">${DS.forest===id?'Gewählt – Route planen':'Diesen Wald wählen'} ${di('right')}</button>`}</div>`;
   },
