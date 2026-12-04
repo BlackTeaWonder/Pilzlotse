@@ -18,6 +18,7 @@ Fake-Door-Landingpage für das Hochschulprojekt (Inno/EP): Sie testet, ob Einste
 
 - Für einen fairen Vergleich in Posts und QR-Codes den Verteiler verlinken, z. B. `…/landingpage/test/?ref=instagram`.
 - Zählereignisse tragen `v: landing-v20-A` bzw. `landing-v20b-B`; im Brevo-Feld KANAL steht die Variante als Präfix, z. B. `B-instagram`.
+- Klickdummy (beide Varianten): „Fund festhalten“ nach SSD-Logik 04.12. – Foto, Merkmalsliste, Fotoerkennung (KI, Ausbau, erst nach den Merkmalen), Verwechslungskarten (auch im gespeicherten Fund), stehen gelassen als Voreinstellung bzw. In den Pilzkorb; feste Leiste mit Korb-Regler und Speichern. Beispielfunde: Steinpilz, Marone, Birkenpilz, Rotkappe.
 - Bestätigungen leitet Brevo immer auf `/landingpage/?bestaetigt=1` zurück; `doi_confirmed` zählt daher als A. Für bestätigte Kontakte je Variante KANAL in Brevo auswerten.
 
 ## Warteliste und Zählung

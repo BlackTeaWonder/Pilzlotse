@@ -353,6 +353,20 @@ dialog .db .q{margin-top:18px}
 .app .hd .act svg{width:20px;height:20px}
 .app .hd .off{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(197,243,111,.12);color:var(--lime)}
 .app .hd .off svg{width:14px;height:14px}
+.app .foot.korb{display:flex;align-items:stretch;gap:8px;padding:6px 12px}
+.app .seg{flex:none;display:flex;background:#131D17;border:1px solid var(--line2);border-radius:12px;padding:2px;gap:2px}
+.app .seg button{width:40px;border:0;border-radius:8px;background:transparent;font-size:18px;line-height:1;min-height:36px;opacity:.55}
+.app .seg button.on{background:rgba(197,243,111,.14);box-shadow:inset 0 0 0 1.5px rgba(197,243,111,.55);opacity:1}
+.app .nokorb{position:relative;display:inline-block}
+.app .nokorb::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:2.5px;background:#E8826B;border-radius:2px;transform:rotate(-40deg)}
+.app .foot.korb .abtn{flex:1;white-space:nowrap;min-height:40px;font-size:13.5px;border-radius:10px}
+.app .foot.korb .s2{display:none}
+.app .foot.korb.atend .s1{display:none}
+.app .foot.korb.atend .s2{display:inline}
+.app .foot.korb.atend .seg{display:none}
+.app .korbsel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.app .korbsel button{min-height:48px;border-radius:12px;border:1.5px solid var(--line2);background:transparent;color:var(--text);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px}
+.app .korbsel button.on{background:rgba(197,243,111,.14);border-color:rgba(197,243,111,.55)}
 .app .foot{flex:none;padding:10px 14px;border-top:1px solid var(--line2);background:#0E1511}
 .app .abtn[disabled]{opacity:.4;cursor:not-allowed}
 .app .abtn.sm{min-height:36px;font-size:12.5px;padding:0 10px}
@@ -2217,7 +2231,7 @@ const doppHtml = (m,ex) => {
     : m.under==='Leisten' ? vglCard(ILL.pfiff,'Pfifferling',ILL.pfiff,'Falscher Pfifferling',[['Unterseite','Leisten, gegabelt','echte, dichte Lamellen'],['Farbe','dottergelb','orange']])
     : m.under==='Lamellen' ? vglCard(ILL.lamell,'Lamellenpilz',ILL.lamell,'Grüner Knollenblätterpilz',[['Stielbasis','verschieden','Knolle mit Scheide'],['Lamellen','verschieden','weiß'],['Gefahr','oft unklar','tödlich giftig']])
     : `<p class="muted" style="font-size:12px;margin:0 2px">Wähle bei „Unter dem Hut“ etwas aus, dann siehst du die passende Verwechslungskarte.</p>`;
-  return body + `<div class="ban gef">${di('alert')}<span><b>Keine Verzehrfreigabe.</b> Bei Fragen zur Pilzberatung.</span></div>`;
+  return body + `<div class="ban gef">${di('alert')}<span><b>Keine Verzehrfreigabe.</b> Unsicheres zur Pilzberatung.</span></div>`;
 };
 const findIll = f => f.ex!=null ? EX[f.ex].ill : f.under==='Lamellen' ? ILL.lamell : f.under==='Leisten' ? ILL.pfiff : ILL.roehr;
 
@@ -2484,10 +2498,10 @@ const V = {
       <p class="lbl" style="margin:2px 2px 0">4 · Verwechslungskarte</p>
       ${doppHtml(m,d.ex)}
       <p class="lbl" style="margin:2px 2px 0">5 · Stehen lassen oder mitnehmen</p>
-      <div class="card"><span class="tx"><b>${d.take?'🧺 Im Pilzkorb':'🌿 Stehen gelassen'}</b><br><span class="muted" style="font-size:12px">${d.take?'Du nimmst ihn mit. Unsicheres zeigst du der Pilzberatung.':'Bleibt als Beobachtung in deinem Pilzbuch.'}</span></span></div>
-      <button class="abtn${d.take?' s':''}" data-d="take">${d.take?'Doch stehen lassen':'🧺 In den Pilzkorb'}</button>
+      <div class="korbsel" id="korbsel" role="radiogroup" aria-label="Stehen lassen oder mitnehmen"><button role="radio" class="${d.take?'':'on'}" aria-checked="${!d.take}" data-d="settake:0"><span class="nokorb">🧺</span> Stehen gelassen</button><button role="radio" class="${d.take?'on':''}" aria-checked="${!!d.take}" data-d="settake:1">🧺 In den Pilzkorb</button></div>
+      <p class="muted" style="font-size:12px;margin:0 2px">${d.take?'Du nimmst ihn mit. Unsicheres zeigst du der Pilzberatung.':'Bleibt als Beobachtung in deinem Pilzbuch.'}</p>
       </div>
-      <div class="foot"><button class="abtn s" data-d="savefind">${di('check')} Fund speichern</button></div>`;
+      <div class="foot korb" id="korbfoot"><div class="seg" role="radiogroup" aria-label="Stehen lassen oder mitnehmen"><button role="radio" class="${d.take?'':'on'}" aria-checked="${!d.take}" aria-label="Stehen gelassen" title="Stehen gelassen" data-d="settake:0"><span class="nokorb">🧺</span></button><button role="radio" class="${d.take?'on':''}" aria-checked="${!!d.take}" aria-label="In den Pilzkorb" title="In den Pilzkorb" data-d="settake:1">🧺</button></div><button class="abtn" data-d="savefind">${di('check')} <span class="s1">Speichern</span><span class="s2">Fund speichern</span></button></div>`;
   },
 
   funde(){
@@ -2616,13 +2630,19 @@ const SH = {
 const TABS = [['tour','Tour','compass'],['lernen','Lernen','book'],['karte','Karte','map'],['funde','Funde','cam'],['beratung','Beratung','exp']];
 const TAB_OF = { kapitel:'lernen', nachschlag:'lernen', kliste:'lernen', buecher:'lernen', wissen:'lernen', vgl:'lernen', art:'lernen', waelder:'karte', routen:'karte', route:'karte', check:'tour', unterwegs:'tour', auto:'tour', offen:'tour', fertig:'tour', capture:'funde', find:'funde', advice:'beratung' };
 const dView = () => DS.stack.length ? DS.stack[DS.stack.length-1] : DS.tab;
+/* Fund festhalten: Regler in der festen Leiste nur, solange die ausgeschriebenen Buttons (Schritt 5) nicht zu sehen sind */
+function korbCheck(){
+  const f=document.getElementById('korbfoot'), k=document.getElementById('korbsel'), bd=document.querySelector('#app .bd'); if(!f||!k||!bd) return;
+  f.classList.toggle('atend', k.getBoundingClientRect().top < bd.getBoundingClientRect().bottom - 8);
+}
+document.addEventListener('scroll', e => { if (e.target && e.target.matches && e.target.matches('#app .bd')) korbCheck(); }, true);
 function dRender(){
   const app=document.getElementById('app'); if(!app) return;
   const view=dView(); const old=app.querySelector('.bd'); const keep = old && app.dataset.view===view ? old.scrollTop : 0;
   const sheet = DS.sheet && SH[DS.sheet] ? `<div class="scrim" data-d="closesheet"><div class="sheet" data-d="none" role="dialog" aria-modal="true" aria-label="Details"><div class="grab"></div>${SH[DS.sheet]()}<button class="abtn t" data-d="closesheet" style="margin-top:6px">Schließen</button></div></div>` : '';
   app.innerHTML = `<div class="sb"><span>9:41</span><span>LTE<i></i></span><span class="sbl"><b class="dt" aria-hidden="true"></b>Pilzlotse · Vorschau</span><button type="button" class="sbx" data-close-demo aria-label="Vollbild schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Schließen</button></div>${V[view]()}
     <nav class="tb" aria-label="App-Navigation">${TABS.map(([k,l,i])=>{ const on = DS.tab===k; return `<button class="${on?'on':''}" data-d="tab:${k}" aria-current="${on?'page':'false'}"><span class="p">${di(i)}</span>${l}</button>`; }).join('')}</nav>${sheet}`;
-  app.dataset.view=view; const nb=app.querySelector('.bd'); if(nb) nb.scrollTop=keep; amFit(); lmAttach();
+  app.dataset.view=view; const nb=app.querySelector('.bd'); if(nb) nb.scrollTop=keep; amFit(); lmAttach(); korbCheck();
   if(DS.sheet){ const s=app.querySelector('.sheet .abtn, .sheet button'); if(s && dRender._focus){ s.focus({preventScroll:true}); } }
   dRender._focus=false;
 }
@@ -2712,6 +2732,7 @@ function dAct(cmd){
     case 'shoot': DS.draft.shot=true; return dRender();
     case 'merk': { const [k2,v2]=arg.split('|'); DS.draft.m[k2] = DS.draft.m[k2]===v2 ? null : v2; DS.draft.ki=false; return dRender(); }
     case 'ki': DS.draft.ki=true; track('demo_ki'); return dRender();
+    case 'settake': DS.draft.take = arg==='1'; track('demo_korb',{take:DS.draft.take}); return dRender();
     case 'take': DS.draft.take=!DS.draft.take; track('demo_korb',{take:DS.draft.take}); return dRender();
     case 'ftake': { const f=DS.finds.find(x=>x.id===DS.sel); if(f){ f.take=!f.take; } return dRender(); }
     case 'savefind': {
