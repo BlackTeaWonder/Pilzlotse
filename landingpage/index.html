@@ -2168,6 +2168,18 @@ function advList(){
   if(DS.advF==='woche') a=a.filter(x=>x.w!=='spaeter');
   return a.sort((x,y)=>x.km-y.km);
 }
+/* Merkmalsliste beim Fund (Reihenfolge SSD 04.12.: Foto → Merkmale → Fotoerkennung → stehen gelassen / In den Pilzkorb) */
+const MERK = [
+  ['ort','Wuchsort',['Laubwald','Nadelwald','Wiese']],
+  ['under','Unter dem Hut',['Röhren','Lamellen','Leisten']],
+  ['farbe','Farbe des Huts',['braun','rötlich','gelb','weiß']],
+  ['kons','Konsistenz',['fest','weich','zäh']],
+  ['geruch','Geruch',['pilzig','mehlig','unangenehm']]
+];
+const kiText = m => m.under==='Röhren' ? 'Foto und Angaben passen zu den Röhrlingen (Kapitel 1). Achte auf Verwechslung mit dem Gallenröhrling.'
+  : m.under==='Leisten' ? 'Foto und Angaben passen zu Leistenpilzen. Achte auf Verwechslung mit Lamellenpilzen (Kapitel 2).'
+  : m.under==='Lamellen' ? 'Foto und Angaben passen zu Lamellenpilzen. Darunter sind viele giftige Arten (Kapitel 2).'
+  : 'Zu wenige sichere Angaben für einen Vorschlag.';
 const findIll = f => f.under==='Lamellen' ? ILL.lamell : f.under==='Leisten' ? ILL.pfiff : ILL.roehr;
 
 const LOGO_DEMO = '<span style="width:28px;height:28px;flex:none"><svg viewBox="0 0 108 108" width="28" height="28" class="mk" aria-hidden="true"><defs><radialGradient id="bgB3" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#2E6244"/><stop offset="1" stop-color="#15332D"/></radialGradient><mask id="capB3"><rect width="108" height="108" fill="#fff"/><polygon points="54.00,33.00 50.62,40.48 52.18,40.48 49.06,47.96 50.88,47.96 47.50,55.00 60.50,55.00 57.12,47.96 58.94,47.96 55.82,40.48 57.38,40.48 54.00,33.00" fill="#000" opacity="1"/><polygon points="44.50,40.00 41.90,45.10 43.10,45.10 40.70,50.20 42.10,50.20 39.50,55.00 49.50,55.00 46.90,50.20 48.30,50.20 45.90,45.10 47.10,45.10 44.50,40.00" fill="#000" opacity="1"/><polygon points="63.50,40.00 60.90,45.10 62.10,45.10 59.70,50.20 61.10,50.20 58.50,55.00 68.50,55.00 65.90,50.20 67.30,50.20 64.90,45.10 66.10,45.10 63.50,40.00" fill="#000" opacity="1"/></mask></defs><rect width="108" height="108" fill="url(#bgB3)"/><polygon points="8.00,78.00 3.84,89.56 5.76,89.56 1.92,101.12 4.16,101.12 0.00,112.00 16.00,112.00 11.84,101.12 14.08,101.12 10.24,89.56 12.16,89.56 8.00,78.00" fill="#174336" opacity="0.9"/><polygon points="20.00,86.00 16.36,94.84 18.04,94.84 14.68,103.68 16.64,103.68 13.00,112.00 27.00,112.00 23.36,103.68 25.32,103.68 21.96,94.84 23.64,94.84 20.00,86.00" fill="#174336" opacity="0.9"/><polygon points="88.00,86.00 84.36,94.84 86.04,94.84 82.68,103.68 84.64,103.68 81.00,112.00 95.00,112.00 91.36,103.68 93.32,103.68 89.96,94.84 91.64,94.84 88.00,86.00" fill="#174336" opacity="0.9"/><polygon points="100.00,78.00 95.84,89.56 97.76,89.56 93.92,101.12 96.16,101.12 92.00,112.00 108.00,112.00 103.84,101.12 106.08,101.12 102.24,89.56 104.16,89.56 100.00,78.00" fill="#174336" opacity="0.9"/><g transform="translate(54 57) scale(.84) translate(-54 -57)"><ellipse cx="54" cy="89" rx="9" ry="2.2" fill="#0B1F1A" opacity=".55"/><path d="M30,52 C30,35 41,26 54,26 C67,26 78,35 78,52 Q78,55.5 74.5,55.5 L33.5,55.5 Q30,55.5 30,52 Z" fill="#F4EDAC" mask="url(#capB3)"/><path d="M47.5,58 L60.5,58 Q62.5,66 60.5,73 Q58.5,80 54,87.5 Q49.5,80 47.5,73 Q45.5,66 47.5,58 Z" fill="#FFF8DF"/></g></svg></span>';
@@ -2417,21 +2429,28 @@ const V = {
 
   capture(){
     const d=DS.draft||{};
-    if(!d.shot) return hd('Fund festhalten','Kamera (Simulation)',1)+`<div class="bd full"><div class="vf"><p>Ganzen Pilz ins Bild – auch den Stiel.</p><div class="frame"></div><div class="vfill">${ILL.roehr}</div><button class="shut" data-d="shoot" aria-label="Foto aufnehmen"></button></div></div>`;
-    const f=D.forests[DS.forest||'hagelloch']; const k=bmKeys().length;
+    if(!d.shot) return hd('Fund festhalten','Schritt 1 · Foto',1)+`<div class="bd full"><div class="vf"><p>Ganzen Pilz ins Bild – auch den Stiel.</p><div class="frame"></div><div class="vfill">${ILL.roehr}</div><button class="shut" data-d="shoot" aria-label="Foto aufnehmen"></button></div></div>`;
+    const f=D.forests[DS.forest||'hagelloch']; const k=bmKeys().length; const m=d.m||{};
+    const done=MERK.filter(r=>m[r[0]]).length, all=done===MERK.length;
+    const rows=MERK.map(([key,lab,opts])=>`<div><b style="font-size:12.5px">${lab}</b><div class="chipr" style="margin-top:4px">${[...opts,'Weiß nicht'].map(o=>`<button class="chp${m[key]===o?' on':''}" data-d="merk:${key}|${o}" aria-pressed="${m[key]===o}">${o}</button>`).join('')}</div></div>`).join('');
+    const ki = d.ki ? `<div class="ban ok">${di('info')}<span><b>Vorschlag der Fotoerkennung (KI):</b> ${kiText(m)} <br><small>Nur ein Vorschlag, keine Bestimmung und keine Aussage zur Essbarkeit. Zeig unsichere Funde der Pilzberatung.</small></span></div>`
+      : `<button class="abtn s sm" data-d="ki"${all?'':' disabled'}>${di('cam')} Fotoerkennung fragen <span class="tag o" style="margin:0 0 0 4px">KI · Ausbau</span></button>${all?'':`<p class="muted" style="font-size:11.5px;margin:0 2px">Erst deine Merkmale (${done} von ${MERK.length}), dann schaut die Fotoerkennung auf Foto und Angaben.</p>`}`;
     return hd('Fund festhalten','Foto aufgenommen',1)+`<div class="bd gap">
-      <div class="row2"><span class="th">${ILL.roehr}</span><span class="tx"><b>Foto aufgenommen</b><span>${f.n} · Ort automatisch erfasst</span></span></div>
-      <div class="row2"><span class="ic">${di('lock')}</span><span class="tx"><b>Nur für dich sichtbar</b><span>Ort und Foto werden nicht veröffentlicht</span></span></div>
-      <b style="font-size:13.5px">Unter dem Hut <span class="muted" style="font-weight:400">(optional)</span></b>
-      <div class="chipr">${['Röhren','Lamellen','Leisten','Weiß nicht'].map(o=>`<button class="chp${d.under===o?' on':''}" data-d="under:${o}" aria-pressed="${d.under===o}">${o}</button>`).join('')}</div>
-      ${d.under==='Röhren'?`<div class="ban ok">${di('bm')}<span>Passt zu Kapitel 1: Röhrlinge. ${k?`Deine ${k} Lesezeichen werden mit dem Fund verknüpft.`:'Du kannst passende Buchstellen als Lesezeichen verknüpfen.'}</span></div>`:''}
-      <button class="tog${d.take?' on':''}" data-d="take" role="switch" aria-checked="${!!d.take}"><span>Zur Beratung mitnehmen<small>Getrennt von anderen Funden aufbewahren</small></span><span class="sw"></span></button>
-      <div class="ban warn">${di('info')}<span>Status: <b>Unsicher – zur Beratung</b>. Pilzlotse bestimmt keine Pilze und sagt nichts über Essbarkeit.</span></div></div>
-      <div class="foot"><button class="abtn" data-d="savefind">${di('check')} Fund speichern</button></div>`;
+      <div class="row2"><span class="th">${ILL.roehr}</span><span class="tx"><b>1 · Foto aufgenommen</b><span>${f.n} · Ort automatisch erfasst · nur für dich</span></span></div>
+      <p class="lbl" style="margin:2px 2px 0">2 · Deine Merkmale <span style="text-transform:none;letter-spacing:0;font-weight:400">(jetzt oder später)</span></p>
+      ${rows}
+      ${m.under==='Röhren'?`<div class="ban ok">${di('bm')}<span>Passt zu Kapitel 1: Röhrlinge. ${k?`Deine ${k} Lesezeichen werden mit dem Fund verknüpft.`:'Du kannst passende Buchstellen als Lesezeichen verknüpfen.'}</span></div>`:''}
+      <p class="lbl" style="margin:2px 2px 0">3 · Fotoerkennung</p>
+      ${ki}
+      <p class="lbl" style="margin:2px 2px 0">4 · Stehen lassen oder mitnehmen</p>
+      <div class="card"><span class="tx"><b>${d.take?'🧺 Im Pilzkorb':'🌿 Stehen gelassen'}</b><br><span class="muted" style="font-size:12px">${d.take?'Du nimmst ihn mit. Unsicheres zeigst du der Pilzberatung.':'Bleibt als Beobachtung in deinem Pilzbuch.'}</span></span></div>
+      <button class="abtn${d.take?' s':''}" data-d="take">${d.take?'Doch stehen lassen':'🧺 In den Pilzkorb'}</button>
+      </div>
+      <div class="foot"><button class="abtn s" data-d="savefind">${di('check')} Fund speichern</button></div>`;
   },
 
   funde(){
-    const list = DS.finds.map((f,k)=>`<button class="row2" data-d="find:${f.id}"><span class="th">${findIll(f)}</span><span class="tx"><b>Fund ${k+1}${f.under&&f.under!=='Weiß nicht'?' · '+f.under:''}</b><span>${f.d} · ${f.w}</span><span class="tag${f.st==='gesehen'?'':' o'}">${f.st==='gesehen'?'bei der Beratung gezeigt':'unsicher – zur Beratung'}</span></span>${di('right')}</button>`).join('');
+    const list = DS.finds.map((f,k)=>`<button class="row2" data-d="find:${f.id}"><span class="th">${findIll(f)}</span><span class="tx"><b>Fund ${k+1}${f.under&&f.under!=='Weiß nicht'?' · '+f.under:''}</b><span>${f.d} · ${f.w}</span><span class="tag${f.st==='gesehen'||!f.take?'':' o'}">${!f.take?'stehen gelassen':f.st==='gesehen'?'bei der Beratung gezeigt':'im Pilzkorb · zur Beratung'}</span></span>${di('right')}</button>`).join('');
     const n=DS.finds.length;
     return hd('Meine Funde', n?`${n} Fund${n>1?'e':''} · nur für dich sichtbar`:'Nur für dich sichtbar')+`<div class="bd">${n?`<div class="gap">${list}</div>`
       :`<div class="empty">${ILL.roehr.replace('<svg','<svg style="width:96px;height:96px"')}<b>Noch keine Funde</b><span class="muted">Unterwegs tippst du auf „Fund festhalten“. Foto und Ort sieht nur du.</span><button class="abtn s" data-d="newfind">${di('cam')} Demo-Fund festhalten</button></div>`}</div>
@@ -2446,7 +2465,8 @@ const V = {
       : `<button class="row2" data-d="ch:k1"><span class="ic">${di('book')}</span><span class="tx"><b>Kapitel 1: Röhrlinge</b><span>Merkmale und Ausnahmen</span></span>${di('right')}</button>`;
     return hd(`Fund ${idx+1}`,`${f.d} · ${f.w}`,1)+`<div class="bd gap"><div class="hero-ill">${findIll(f)}</div>
       <div class="row2"><span class="ic">${di('lock')}</span><span class="tx"><b>Nur für dich sichtbar</b><span>Ort und Foto werden nicht veröffentlicht</span></span></div>
-      <div class="card"><span class="muted">Deine Merkmale</span><p style="margin-top:4px">Unter dem Hut: ${f.under||'–'}${f.take?' · zur Beratung mitgenommen':''}</p></div>
+      <div class="card"><span class="muted">Deine Merkmale</span><p style="margin-top:4px">${MERK.map(r=>r[1]+': '+((f.m||{})[r[0]]||'–')).join(' · ')}</p></div>
+      <div class="card"><b>${f.take?'🧺 Im Pilzkorb':'🌿 Stehen gelassen'}</b>${f.st==='gesehen'?'':`<button class="abtn t" data-d="ftake">${f.take?'Doch stehen gelassen':'Doch mitgenommen'}</button>`}</div>
       ${ks.length?`<p class="lbl" style="margin:4px 2px 0">Lesezeichen zu diesem Fund</p>${ks.slice(0,2).map(bmk).join('')}`:''}
       <p class="lbl" style="margin:4px 2px 0">Dazu lernen</p>${learn}
       <button class="row2" data-d="go:vgl"><span class="ic">${di('alert')}</span><span class="tx"><b>Verwechslungskarte</b><span>Röhrling und Doppelgänger</span></span>${di('right')}</button>
@@ -2647,18 +2667,20 @@ function dAct(cmd){
       if(!DS.offline || !DS.learned.k0){ DS.sheet='missing'; dRender._focus=true; return dRender(); }
       return startTour();
     case 'forcestart': track('demo_start_ohne_vorbereitung'); return startTour();
-    case 'newfind': DS.draft={ shot:false, under:null, take:true }; return dGo('capture');
+    case 'newfind': DS.draft={ shot:false, m:{}, ki:false, take:false }; return dGo('capture');
     case 'shoot': DS.draft.shot=true; return dRender();
-    case 'under': DS.draft.under = DS.draft.under===arg ? null : arg; return dRender();
-    case 'take': DS.draft.take=!DS.draft.take; return dRender();
+    case 'merk': { const [k2,v2]=arg.split('|'); DS.draft.m[k2] = DS.draft.m[k2]===v2 ? null : v2; DS.draft.ki=false; return dRender(); }
+    case 'ki': DS.draft.ki=true; track('demo_ki'); return dRender();
+    case 'take': DS.draft.take=!DS.draft.take; track('demo_korb',{take:DS.draft.take}); return dRender();
+    case 'ftake': { const f=DS.finds.find(x=>x.id===DS.sel); if(f){ f.take=!f.take; } return dRender(); }
     case 'savefind': {
       const d=DS.draft; const now=new Date();
-      const f={ id:'f'+(DS.finds.length+1), under:d.under, take:d.take, st:'unsicher', w:D.forests[DS.forest||'hagelloch'].n,
+      const f={ id:'f'+(DS.finds.length+1), under:d.m.under, m:d.m, take:d.take, st:'unsicher', w:D.forests[DS.forest||'hagelloch'].n,
         d:'Heute, '+now.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}) };
-      DS.finds.push(f); DS.draft=null; track('demo_find_saved',{under:d.under||null});
+      DS.finds.push(f); DS.draft=null; track('demo_find_saved',{under:d.m.under||null,take:d.take});
       if(DS.tour==='unterwegs'){ DS.tab='tour'; DS.stack=['unterwegs']; }
       else { DS.tab='funde'; DS.stack=['find']; DS.sel=f.id; }
-      dRender(); return dToastShow('Fund gespeichert – nur für dich sichtbar.'); }
+      dRender(); return dToastShow(d.take?'In den Pilzkorb gelegt – nur für dich sichtbar.':'Fund gespeichert: stehen gelassen.'); }
     case 'find': DS.sel=arg; return dGo('find');
     case 'endtour': DS.tour='auto'; DS.tab='tour'; DS.stack=['auto']; return dRender();
     case 'uns':
