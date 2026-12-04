@@ -2217,7 +2217,7 @@ const doppHtml = (m,ex) => {
     : m.under==='Leisten' ? vglCard(ILL.pfiff,'Pfifferling',ILL.pfiff,'Falscher Pfifferling',[['Unterseite','Leisten, gegabelt','echte, dichte Lamellen'],['Farbe','dottergelb','orange']])
     : m.under==='Lamellen' ? vglCard(ILL.lamell,'Lamellenpilz',ILL.lamell,'Grüner Knollenblätterpilz',[['Stielbasis','verschieden','Knolle mit Scheide'],['Lamellen','verschieden','weiß'],['Gefahr','oft unklar','tödlich giftig']])
     : `<p class="muted" style="font-size:12px;margin:0 2px">Wähle bei „Unter dem Hut“ etwas aus, dann siehst du die passende Verwechslungskarte.</p>`;
-  return body + `<div class="ban gef">${di('alert')}<span><b>Keine Verzehrfreigabe.</b> Unsicheres zur Pilzberatung.</span></div>`;
+  return body + `<div class="ban gef">${di('alert')}<span><b>Keine Verzehrfreigabe.</b> Bei Fragen zur Pilzberatung.</span></div>`;
 };
 const findIll = f => f.ex!=null ? EX[f.ex].ill : f.under==='Lamellen' ? ILL.lamell : f.under==='Leisten' ? ILL.pfiff : ILL.roehr;
 
