@@ -1439,7 +1439,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <div>
       <span class="eyebrow dim">Sicherheit</span>
       <h2 class="h2">Lernen ja, raten nein</h2>
-      <p class="intro">Pilzlotse hilft dir beim Entdecken und Lernen. Ob ein Pilz essbar ist, sagt dir die App nie. Das entscheidet immer eine Pilzsachverständige oder ein Pilzsachverständiger.</p>
+      <p class="intro">Pilzlotse hilft dir beim Entdecken und Lernen. Es geht nicht um die Essbarkeit, sondern darum, deine Funde festzuhalten und sie von Pilzsachverständigen prüfen zu lassen.</p>
       <div class="sos" id="notfall">
         <h3>Verdacht auf Pilzvergiftung?</h3>
         <p>Bei schweren Beschwerden sofort <a href="tel:112">112</a>. Sonst den Giftnotruf Baden-Württemberg: <a href="tel:+4976119240">0761 19240</a> (rund um die Uhr).</p>
@@ -1601,6 +1601,10 @@ const CONFIG = {
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const params = new URLSearchParams(location.search);
+/* A/B-Test: A = /landingpage/ (ausführlich), B = /landingpage/kompakt/ (mehr Nutzerversprechen), Verteiler 50:50 unter /landingpage/test/.
+   Die Variante steht in jedem Zählereignis (v) und als Präfix im Brevo-Feld KANAL (z. B. "B-instagram"). Ohne Cookies, nichts im Browser gespeichert.
+   Bestätigungen (doi_confirmed) landen immer auf /landingpage/ und zählen dort als A; maßgeblich für bestätigte Kontakte ist KANAL in Brevo. */
+const VARIANT = 'A';
 const REF = (params.get('ref') || params.get('utm_source') || 'direkt').replace(/[^\w.-]/g, '').slice(0, 40) || 'direkt';
 const TEST = params.get('test') === '1';
 const T = { sid: Math.random().toString(36).slice(2, 10), log: [], counts: {} };
@@ -1610,7 +1614,7 @@ const SEND = new Set(['view', 'email_focus', 'group_select', 'submit_ok', 'submi
   'price_to_waitlist', 'cta_waitlist', 'survey_click', 'faq_open', 'demo_fullscreen', 'demo_to_waitlist', 'demo_paywall', 'demo_tour_done',
   'demo_wald_finden', 'demo_map_tiles', 'doi_confirmed']);
 function track(e, p) {
-  const ev = { e, p: p || null, ref: REF, sid: T.sid, t: new Date().toISOString(), v: 'landing-v17' };
+  const ev = { e, p: p || null, ref: REF, sid: T.sid, t: new Date().toISOString(), v: 'landing-v20-A' };
   T.log.push(ev); T.counts[e] = (T.counts[e] || 0) + 1;
   if (CONFIG.trackingEndpoint && navigator.sendBeacon && SEND.has(e) && !TEST) {
     try { navigator.sendBeacon(CONFIG.trackingEndpoint, new Blob([JSON.stringify(ev)], { type: 'text/plain;charset=UTF-8' })); } catch (_) {}
@@ -1682,7 +1686,7 @@ function setupForm() {
     let stored = false;
     if (CONFIG.waitlist.endpoint) {
       const f = CONFIG.waitlist.fields, body = new URLSearchParams();
-      body.append(f.email, v); if (f.consent) body.append(f.consent, 'ja'); if (f.group && group) body.append(f.group, group); if (f.ref) body.append(f.ref, REF);
+      body.append(f.email, v); if (f.consent) body.append(f.consent, 'ja'); if (f.group && group) body.append(f.group, group); if (f.ref) body.append(f.ref, VARIANT + '-' + REF);
       if (f.plan && planInterest) body.append(f.plan, planInterest); if (f.wtp && wtpAnswer && planInterest) body.append(f.wtp, wtpAnswer);
       Object.entries(CONFIG.waitlist.extra || {}).forEach(([k, x]) => body.append(k, x));
       try { await fetch(CONFIG.waitlist.endpoint, { method: 'POST', mode: 'no-cors', body }); stored = true; }

@@ -6,7 +6,19 @@ Fake-Door-Landingpage für das Hochschulprojekt (Inno/EP): Sie testet, ob Einste
 
 ## Inhalt
 
-- `index.html` – die komplette Seite in einer Datei (Schriften, Kartenbibliothek Leaflet 1.9.4 und Geodaten eingebettet). Stand: v19 vom 03.12.2026 (Karte ohne Sammel-Erlaubnis-Versprechen: „Laut Schutzgebietsdaten kein Schutzgebiet … meist erlaubt, vor Ort gelten Schilder und Regeln“; „jede Sorte einzeln verpackt“; Brevo-Attribut heißt jetzt ZAHLUNGSBEREITSCHAFT). v18 vom 01.12.2026 (Sicherheitshinweis „Iss niemals Pilze, die nicht … vor Ort geprüft wurden“ in Sicherheit, FAQ, Impressum und Klickdummy; Notfall-Box; Formulierungen ohne Sicherheitsversprechen). v17 vom 28.11.2026 (Warteliste über Brevo). v16 vom 25.11.2026 (Name: Pilzlotse, vorher Waldlotse; Logo B „Pilz-Pin“ aus dem Branding-Set). Neu seit v10: Hinweis, dass die Handy-Vorschau klickbar ist, Umfrage deutlicher hervorgehoben, Lernen als Übersicht (Kapitel, Meine Lesezeichen, Meine Bücher, Wissensgraph), Pilz-Notruf mit Warndreieck nur unter Beratung. Auf dem Handy öffnet „App im Vollbild ansehen“ die Vorschau randlos wie eine App; „Schließen“ oben rechts, Zurück-Geste oder Escape beenden sie.
+- `index.html` – die komplette Seite in einer Datei (Schriften, Kartenbibliothek Leaflet 1.9.4 und Geodaten eingebettet). Stand: v20 vom 04.12.2026 (neuer Einleitungstext im Abschnitt Sicherheit). v19 vom 03.12.2026 (Karte ohne Sammel-Erlaubnis-Versprechen: „Laut Schutzgebietsdaten kein Schutzgebiet … meist erlaubt, vor Ort gelten Schilder und Regeln“; „jede Sorte einzeln verpackt“; Brevo-Attribut heißt jetzt ZAHLUNGSBEREITSCHAFT). v18 vom 01.12.2026 (Sicherheitshinweis „Iss niemals Pilze, die nicht … vor Ort geprüft wurden“ in Sicherheit, FAQ, Impressum und Klickdummy; Notfall-Box; Formulierungen ohne Sicherheitsversprechen). v17 vom 28.11.2026 (Warteliste über Brevo). v16 vom 25.11.2026 (Name: Pilzlotse, vorher Waldlotse; Logo B „Pilz-Pin“ aus dem Branding-Set). Neu seit v10: Hinweis, dass die Handy-Vorschau klickbar ist, Umfrage deutlicher hervorgehoben, Lernen als Übersicht (Kapitel, Meine Lesezeichen, Meine Bücher, Wissensgraph), Pilz-Notruf mit Warndreieck nur unter Beratung. Auf dem Handy öffnet „App im Vollbild ansehen“ die Vorschau randlos wie eine App; „Schließen“ oben rechts, Zurück-Geste oder Escape beenden sie.
+
+## A/B-Test (ab v20, 04.12.2026)
+
+| Variante | Adresse | Datei | Inhalt |
+|---|---|---|---|
+| A | `/landingpage/` | `index.html` | v20, ausführliche Texte |
+| B | `/landingpage/kompakt/` | `kompakt/index.html` | v20b, kürzer, drei Nutzerversprechen im Hero, Preise direkt unter dem Hero, `noindex` |
+| Verteiler | `/landingpage/test/` | `test/index.html` | schickt jeden Aufruf zufällig 50:50 auf A oder B, `?ref=` bleibt erhalten, nichts wird gespeichert |
+
+- Für einen fairen Vergleich in Posts und QR-Codes den Verteiler verlinken, z. B. `…/landingpage/test/?ref=instagram`.
+- Zählereignisse tragen `v: landing-v20-A` bzw. `landing-v20b-B`; im Brevo-Feld KANAL steht die Variante als Präfix, z. B. `B-instagram`.
+- Bestätigungen leitet Brevo immer auf `/landingpage/?bestaetigt=1` zurück; `doi_confirmed` zählt daher als A. Für bestätigte Kontakte je Variante KANAL in Brevo auswerten.
 
 ## Warteliste und Zählung
 
