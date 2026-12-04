@@ -88,7 +88,16 @@ p{margin:0}
 .note{margin-top:14px;font-size:13px;color:var(--soft)}
 .survey-hint{margin-top:16px;font-size:15px;color:var(--muted)}
 .survey-hint a{font-weight:700}
-.ok h2{margin-bottom:8px}
+.ok h2{margin-bottom:14px}
+.ok .steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ok .steps li{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--text)}
+.ok .steps .n{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:rgba(200,240,110,.14);color:var(--lime)}
+.ok .steps small{display:block;color:var(--muted);font-size:13.5px;word-break:break-all}
+.ok .hint{margin-top:10px;font-size:13px;color:var(--muted)}
+.ok .box2{margin-top:18px;padding:14px 16px;border-radius:var(--r);background:var(--hl);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.ok .box2 b{display:block;font-size:16px;color:var(--lime)}
+.ok .box2 span{font-size:13.5px;color:var(--muted)}
+.ok .box2 .btn{min-height:42px;padding:0 18px}
 .ok p{color:var(--text)}
 .ok .box{margin-top:20px;padding:20px;border-radius:var(--r);background:var(--hl);border:1px solid var(--line)}
 .ok .box h3{font-size:19px;margin-bottom:6px}
@@ -1733,10 +1742,13 @@ function setupForm() {
 }
 function showSuccess(mail, stored) {
   const ok = $('#wlOk'); const doi = CONFIG.waitlist.doubleOptIn && stored;
-  ok.innerHTML = `<h2>Danke, du bist fast dabei!</h2>
-    <p>${doi ? `Wir haben dir eine Mail an <b>${esc(mail)}</b> geschickt. Bitte bestätige deine Anmeldung über den Link darin.</p><p class="spamhint" style="font-size:14px;opacity:.85">Keine Mail da? Schau im Spam-Ordner nach. Absender: <b>${esc(CONFIG.waitlist.sender || 'hallo@pilzlotse.de')}</b>` : 'Du stehst auf der Warteliste. Wir melden uns, sobald du Pilzlotse testen kannst.'}</p>
-    ${stored ? '' : '<p class="testflag">Testversion: Diese Anmeldung wurde nicht gespeichert, weil noch kein Wartelisten-Dienst eingerichtet ist.</p>'}
-    ${surveyActive() ? `<div class="box"><h3>Magst du uns noch 10 Minuten schenken?</h3><p>Mit unserer anonymen Umfrage hilfst du uns, Pilzlotse so zu bauen, dass es dir beim Einstieg wirklich hilft.</p><a class="btn btn-lime" href="${esc(CONFIG.surveyUrl)}" target="_blank" rel="noopener" data-survey-link data-src="nach_anmeldung">Zur Umfrage</a></div>` : ''}`;
+  ok.innerHTML = doi
+    ? `<h2>Fast geschafft! 📬</h2>
+    <ol class="steps"><li><span class="n">1</span><span>Mail öffnen<small>an ${esc(mail)}</small></span></li><li><span class="n">2</span><span>„Anmeldung bestätigen“ klicken</span></li></ol>
+    <p class="hint">Nichts da? Spam-Ordner prüfen.</p>`
+    : `<h2>Du bist dabei! 🍄</h2><p>Wir melden uns, sobald du Pilzlotse testen kannst.</p>`;
+  ok.innerHTML += (stored ? '' : '<p class="testflag">Testversion: Diese Anmeldung wurde nicht gespeichert.</p>')
+    + (surveyActive() ? `<div class="box2"><div><b>Noch 10 Minuten?</b><span>Anonyme Umfrage · hilft uns beim Bauen</span></div><a class="btn btn-lime" href="${esc(CONFIG.surveyUrl)}" target="_blank" rel="noopener" data-survey-link data-src="nach_anmeldung">Zur Umfrage →</a></div>` : '');
   $('#wlForm').hidden = true; ok.hidden = false; ok.focus();
 }
 
