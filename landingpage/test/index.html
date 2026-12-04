@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pilzlotse</title>
+<script>
+/* A/B-Verteiler: schickt jeden Aufruf zufällig (50:50) auf Variante A oder B weiter.
+   Parameter wie ?ref=instagram bleiben erhalten. Es wird nichts gespeichert. */
+(function () {
+  var target = Math.random() < 0.5 ? '../' : '../kompakt/';
+  location.replace(target + location.search + location.hash);
+})();
+</script>
+</head>
+<body style="background:#0f1a14;color:#e8f0e0;font-family:sans-serif">
+<noscript><p>Weiter zu <a href="../" style="color:#c8f06e">Pilzlotse</a>.</p></noscript>
+</body>
+</html>
