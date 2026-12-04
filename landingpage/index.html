@@ -2188,17 +2188,20 @@ const EX = [
   { n:'Rotkappe', ill:bolete('#C8642E','#E6E0D2','#D8CFC0') }
 ];
 ILL.gall = bolete('#9A7A55','#E7C3C0','#C9AE86');
-/* Doppelgänger vor dem Speichern, abhängig von „Unter dem Hut“ */
-const doppHtml = m => {
-  const card = (ill,n,t) => `<div class="row2" style="border-color:rgba(232,130,107,.45)"><span class="th">${ill}</span><span class="tx"><b style="color:#F0A08C">${n}</b><span>${t}</span></span></div>`;
+/* Verwechslungskarte(n) vor dem Speichern, abhängig von „Unter dem Hut“ (gleiches Layout wie die Verwechslungskarte im Lernbereich) */
+const vglCard = (illA,nA,illB,nB,rows) => `<div class="card gap" style="border-color:rgba(232,130,107,.45)">
+  <div class="tiles"><div style="text-align:center"><figure class="fig">${illA}</figure><b style="display:block;font-size:13px">${nA}</b></div>
+    <div style="text-align:center"><figure class="fig">${illB}</figure><b style="display:block;font-size:13px;color:#F0A08C">${nB}</b><span class="muted">Doppelgänger</span></div></div>
+  <table class="cmp"><tr><th>Merkmal</th><th>${nA}</th><th>${nB}</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td style="color:#F0A08C;font-weight:700">${r[2]}</td></tr>`).join('')}</table></div>`;
+const doppHtml = (m,ex) => {
+  const own = EX[ex||0];
   const body = m.under==='Röhren'
-    ? card(ILL.gall,'Gallenröhrling','Poren weißlich, später rosa · dunkles, grobes Netz am Stiel · sehr bitter')
-      + card(ILL.rot,'Satansröhrling','Hut weißlich-grau · Poren rot · Stiel rot genetzt · giftig')
-    : m.under==='Leisten' ? card(ILL.pfiff,'Falscher Pfifferling','Echte, dichte Lamellen statt Leisten · orange')
-    : m.under==='Lamellen' ? card(ILL.lamell,'Grüner Knollenblätterpilz','Unter den Lamellenpilzen sind tödlich giftige Arten. Immer zur Pilzberatung.')
-    : `<p class="muted" style="font-size:12px;margin:0 2px">Wähle bei „Unter dem Hut“ etwas aus, dann siehst du mögliche Doppelgänger.</p>`;
-  return body + `<div class="ban gef">${di('alert')}<span><b>Nur zur Orientierung, keine Freigabe.</b> Unsichere Funde gehören zur Pilzberatung.</span></div>`
-    + (m.under==='Röhren' ? `<button class="row2" data-d="go:vgl"><span class="ic">${di('alert')}</span><span class="tx"><b>Verwechslungskarte</b><span>Merkmale im Vergleich</span></span>${di('right')}</button>` : '');
+    ? vglCard(own.ill,own.n,ILL.gall,'Gallenröhrling',[['Poren','weißlich bis gelb','weißlich, später rosa'],['Stiel','helles oder kein Netz','dunkles, grobes Netz'],['Geschmack','mild','sehr bitter']])
+      + vglCard(own.ill,own.n,ILL.rot,'Satansröhrling',[['Hut','braun bis rötlich','weißlich-grau'],['Poren','weißlich bis gelb','rot'],['Stiel','ohne Rot','rot genetzt']])
+    : m.under==='Leisten' ? vglCard(ILL.pfiff,'Pfifferling',ILL.pfiff,'Falscher Pfifferling',[['Unterseite','Leisten, gegabelt','echte, dichte Lamellen'],['Farbe','dottergelb','orange']])
+    : m.under==='Lamellen' ? vglCard(ILL.lamell,'Lamellenpilz',ILL.lamell,'Grüner Knollenblätterpilz',[['Stielbasis','verschieden','Knolle mit Scheide'],['Lamellen','verschieden','weiß'],['Gefahr','oft unklar','tödlich giftig']])
+    : `<p class="muted" style="font-size:12px;margin:0 2px">Wähle bei „Unter dem Hut“ etwas aus, dann siehst du die passende Verwechslungskarte.</p>`;
+  return body + `<div class="ban gef">${di('alert')}<span><b>Keine Verzehrfreigabe.</b> Unsicheres zur Pilzberatung.</span></div>`;
 };
 const findIll = f => f.ex!=null ? EX[f.ex].ill : f.under==='Lamellen' ? ILL.lamell : f.under==='Leisten' ? ILL.pfiff : ILL.roehr;
 
@@ -2462,8 +2465,8 @@ const V = {
       ${m.under==='Röhren'?`<div class="ban ok">${di('bm')}<span>Passt zu Kapitel 1: Röhrlinge. ${k?`Deine ${k} Lesezeichen werden mit dem Fund verknüpft.`:'Du kannst passende Buchstellen als Lesezeichen verknüpfen.'}</span></div>`:''}
       <p class="lbl" style="margin:2px 2px 0">3 · Fotoerkennung</p>
       ${ki}
-      <p class="lbl" style="margin:2px 2px 0">4 · Achtung, Doppelgänger</p>
-      ${doppHtml(m)}
+      <p class="lbl" style="margin:2px 2px 0">4 · Verwechslungskarte</p>
+      ${doppHtml(m,d.ex)}
       <p class="lbl" style="margin:2px 2px 0">5 · Stehen lassen oder mitnehmen</p>
       <div class="card"><span class="tx"><b>${d.take?'🧺 Im Pilzkorb':'🌿 Stehen gelassen'}</b><br><span class="muted" style="font-size:12px">${d.take?'Du nimmst ihn mit. Unsicheres zeigst du der Pilzberatung.':'Bleibt als Beobachtung in deinem Pilzbuch.'}</span></span></div>
       <button class="abtn${d.take?' s':''}" data-d="take">${d.take?'Doch stehen lassen':'🧺 In den Pilzkorb'}</button>
@@ -2491,7 +2494,7 @@ const V = {
       <div class="card"><b>${f.take?'🧺 Im Pilzkorb':'🌿 Stehen gelassen'}</b>${f.st==='gesehen'?'':`<button class="abtn t" data-d="ftake">${f.take?'Doch stehen gelassen':'Doch mitgenommen'}</button>`}</div>
       ${ks.length?`<p class="lbl" style="margin:4px 2px 0">Lesezeichen zu diesem Fund</p>${ks.slice(0,2).map(bmk).join('')}`:''}
       <p class="lbl" style="margin:4px 2px 0">Dazu lernen</p>${learn}
-      <button class="row2" data-d="go:vgl"><span class="ic">${di('alert')}</span><span class="tx"><b>Verwechslungskarte</b><span>Röhrling und Doppelgänger</span></span>${di('right')}</button>
+      <p class="lbl" style="margin:4px 2px 0">Verwechslungskarte</p>${doppHtml(f.m||{under:f.under},f.ex)}
       ${f.st==='gesehen'?`<div class="card"><span class="muted">Notiz aus der Pilzberatung (Beispiel)</span><p style="margin-top:4px">„Gut, dass du ihn ganz mitgebracht hast.“</p></div>`:`<button class="abtn" data-d="tab:beratung">${di('exp')} Bei der Beratung zeigen</button>`}</div>`;
   },
 
