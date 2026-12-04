@@ -1734,7 +1734,7 @@ function setupForm() {
 function showSuccess(mail, stored) {
   const ok = $('#wlOk'); const doi = CONFIG.waitlist.doubleOptIn && stored;
   ok.innerHTML = `<h2>Danke, du bist fast dabei!</h2>
-    <p>${doi ? `Wir haben dir eine Mail an <b>${esc(mail)}</b> geschickt. Bitte bestätige deine Anmeldung über den Link darin.` : 'Du stehst auf der Warteliste. Wir melden uns, sobald du Pilzlotse testen kannst.'}</p>
+    <p>${doi ? `Wir haben dir eine Mail an <b>${esc(mail)}</b> geschickt. Bitte bestätige deine Anmeldung über den Link darin.</p><p class="spamhint" style="font-size:14px;opacity:.85">Keine Mail da? Schau im Spam-Ordner nach. Absender: <b>${esc(CONFIG.waitlist.sender || 'hallo@pilzlotse.de')}</b>` : 'Du stehst auf der Warteliste. Wir melden uns, sobald du Pilzlotse testen kannst.'}</p>
     ${stored ? '' : '<p class="testflag">Testversion: Diese Anmeldung wurde nicht gespeichert, weil noch kein Wartelisten-Dienst eingerichtet ist.</p>'}
     ${surveyActive() ? `<div class="box"><h3>Magst du uns noch 10 Minuten schenken?</h3><p>Mit unserer anonymen Umfrage hilfst du uns, Pilzlotse so zu bauen, dass es dir beim Einstieg wirklich hilft.</p><a class="btn btn-lime" href="${esc(CONFIG.surveyUrl)}" target="_blank" rel="noopener" data-survey-link data-src="nach_anmeldung">Zur Umfrage</a></div>` : ''}`;
   $('#wlForm').hidden = true; ok.hidden = false; ok.focus();
