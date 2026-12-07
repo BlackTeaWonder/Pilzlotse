@@ -50,6 +50,11 @@ p{margin:0}
 .lead{font-size:19px;color:var(--text);max-width:600px}
 .hdisc{display:flex;gap:10px;align-items:flex-start;max-width:600px;margin-top:18px;padding:10px 14px;border:1px solid rgba(232,130,107,.4);background:rgba(232,130,107,.08);border-radius:12px;font-size:14.5px;line-height:1.45;color:var(--text)}
 .hdisc b{color:#F6C9BC}
+/* Variante kompakt: drei Versprechen im Hero */
+.promise{list-style:none;display:flex;flex-direction:column;gap:10px;margin:22px 0 4px;padding:0}
+.promise li{display:flex;align-items:center;gap:12px;font-size:17px;color:var(--text)}
+.promise li b{color:var(--lime);font-weight:600}
+.promise .pi{flex:0 0 38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:rgba(200,240,110,.1);border:1px solid rgba(200,240,110,.25)}
 
 /* Wartelisten-Karte */
 .wl{margin-top:34px;background:rgba(15,23,18,.88);backdrop-filter:blur(6px);border:1px solid var(--line2);border-radius:var(--r2);padding:28px;max-width:620px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -84,7 +89,16 @@ p{margin:0}
 .note{margin-top:14px;font-size:13px;color:var(--soft)}
 .survey-hint{margin-top:16px;font-size:15px;color:var(--muted)}
 .survey-hint a{font-weight:700}
-.ok h2{margin-bottom:8px}
+.ok h2{margin-bottom:14px}
+.ok .steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ok .steps li{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--text)}
+.ok .steps .n{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:rgba(200,240,110,.14);color:var(--lime)}
+.ok .steps small{display:block;color:var(--muted);font-size:13.5px;word-break:break-all}
+.ok .hint{margin-top:10px;font-size:13px;color:var(--muted)}
+.ok .box2{margin-top:18px;padding:14px 16px;border-radius:var(--r);background:var(--hl);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.ok .box2 b{display:block;font-size:16px;color:var(--lime)}
+.ok .box2 span{font-size:13.5px;color:var(--muted)}
+.ok .box2 .btn{min-height:42px;padding:0 18px}
 .ok p{color:var(--text)}
 .ok .box{margin-top:20px;padding:20px;border-radius:var(--r);background:var(--hl);border:1px solid var(--line)}
 .ok .box h3{font-size:19px;margin-bottom:6px}
@@ -323,6 +337,24 @@ dialog .db .warn{padding:10px 14px;border-radius:10px;background:#3A2A16;color:#
 .pcard li svg{flex:none;width:18px;height:18px;color:var(--lime);margin-top:3px}
 .pcard .btn{width:100%}
 .pnote{margin-top:22px;font-size:14px;color:var(--soft)}
+/* Variante kompakt: Preise direkt unter dem Hero, flacher */
+#preise{padding:52px 0}
+#preise .h2{font-size:clamp(26px,2.6vw,32px);margin:6px 0 8px}
+#preise .intro{font-size:16.5px}
+#preise .prices{margin-top:22px;gap:16px}
+#preise .pcard{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:12px;row-gap:10px;padding:18px 20px}
+#preise .pcard{grid-template-rows:auto 1fr auto}
+#preise .pcard ul,#preise .pcard .btn{grid-column:1/-1}
+#preise .pcard ul{align-self:start}
+#preise .pcard .btn{align-self:end}
+#preise .pcard h3{font-size:19px}
+#preise .pcard .amt{font-size:28px;text-align:right;white-space:nowrap}
+#preise .pcard .amt small{font-size:13px}
+#preise .pcard ul{margin:0;gap:5px}
+#preise .pcard li{font-size:14.5px;line-height:1.4}
+#preise .pcard li svg{margin-top:2px}
+#preise .pcard .btn{min-height:44px;font-size:15.5px}
+#preise .pnote{margin-top:14px;font-size:13px}
 button.pill{background:none;cursor:pointer;font:inherit;font-size:13.5px;font-weight:700}
 button.pill:hover{background:rgba(197,243,111,.08)}
 .fd-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
@@ -648,7 +680,6 @@ dialog .db .q{margin-top:18px}
 	position: absolute;
 	}
 
-
 /* control positioning */
 
 .leaflet-control {
@@ -695,7 +726,6 @@ dialog .db .q{margin-top:18px}
 	margin-right: 10px;
 	}
 
-
 /* zoom and fade animations */
 
 .leaflet-fade-anim .leaflet-popup {
@@ -731,7 +761,6 @@ svg.leaflet-zoom-animated {
 .leaflet-zoom-anim .leaflet-zoom-hide {
 	visibility: hidden;
 	}
-
 
 /* cursors */
 
@@ -791,7 +820,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	background: rgba(255,255,255,0.5);
 	}
 
-
 /* general typography */
 .leaflet-container {
 	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
@@ -799,7 +827,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	font-size: 0.75rem;
 	line-height: 1.5;
 	}
-
 
 /* general toolbar styles */
 
@@ -869,7 +896,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	font-size: 22px;
 	}
 
-
 /* layers control */
 
 .leaflet-control-layers {
@@ -928,7 +954,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
 	background-image: url(images/marker-icon.png);
 	}
-
 
 /* attribution and scale controls */
 
@@ -992,7 +1017,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	border: 2px solid rgba(0,0,0,0.2);
 	background-clip: padding-box;
 	}
-
 
 /* popup */
 
@@ -1085,14 +1109,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	border: 1px solid #999;
 	}
 
-
 /* div icon */
 
 .leaflet-div-icon {
 	background: #fff;
 	border: 1px solid #666;
 	}
-
 
 /* Tooltip */
 /* Base styles for the element that has a tooltip */
@@ -1181,7 +1203,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
 		print-color-adjust: exact;
 		}
 	}
-
 
 /* ===== v7: echte Karte (Leaflet) ===== */
 .app .am.live{background:#e9efe3}
@@ -1362,15 +1383,20 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <div class="wrap">
     <div class="top">
       <a class="brand" href="#top" aria-label="Pilzlotse – zum Seitenanfang"><svg viewBox="0 0 108 108" role="img" aria-hidden="true"><defs><radialGradient id="bgB" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#2E6244"/><stop offset="1" stop-color="#15332D"/></radialGradient><mask id="capB"><rect width="108" height="108" fill="#fff"/><polygon points="54.00,33.00 50.62,40.48 52.18,40.48 49.06,47.96 50.88,47.96 47.50,55.00 60.50,55.00 57.12,47.96 58.94,47.96 55.82,40.48 57.38,40.48 54.00,33.00" fill="#000" opacity="1"/><polygon points="44.50,40.00 41.90,45.10 43.10,45.10 40.70,50.20 42.10,50.20 39.50,55.00 49.50,55.00 46.90,50.20 48.30,50.20 45.90,45.10 47.10,45.10 44.50,40.00" fill="#000" opacity="1"/><polygon points="63.50,40.00 60.90,45.10 62.10,45.10 59.70,50.20 61.10,50.20 58.50,55.00 68.50,55.00 65.90,50.20 67.30,50.20 64.90,45.10 66.10,45.10 63.50,40.00" fill="#000" opacity="1"/></mask></defs><rect width="108" height="108" fill="url(#bgB)"/><polygon points="8.00,78.00 3.84,89.56 5.76,89.56 1.92,101.12 4.16,101.12 0.00,112.00 16.00,112.00 11.84,101.12 14.08,101.12 10.24,89.56 12.16,89.56 8.00,78.00" fill="#174336" opacity="0.9"/><polygon points="20.00,86.00 16.36,94.84 18.04,94.84 14.68,103.68 16.64,103.68 13.00,112.00 27.00,112.00 23.36,103.68 25.32,103.68 21.96,94.84 23.64,94.84 20.00,86.00" fill="#174336" opacity="0.9"/><polygon points="88.00,86.00 84.36,94.84 86.04,94.84 82.68,103.68 84.64,103.68 81.00,112.00 95.00,112.00 91.36,103.68 93.32,103.68 89.96,94.84 91.64,94.84 88.00,86.00" fill="#174336" opacity="0.9"/><polygon points="100.00,78.00 95.84,89.56 97.76,89.56 93.92,101.12 96.16,101.12 92.00,112.00 108.00,112.00 103.84,101.12 106.08,101.12 102.24,89.56 104.16,89.56 100.00,78.00" fill="#174336" opacity="0.9"/><g transform="translate(54 57) scale(.84) translate(-54 -57)"><ellipse cx="54" cy="89" rx="9" ry="2.2" fill="#0B1F1A" opacity=".55"/><path d="M30,52 C30,35 41,26 54,26 C67,26 78,35 78,52 Q78,55.5 74.5,55.5 L33.5,55.5 Q30,55.5 30,52 Z" fill="#F4EDAC" mask="url(#capB)"/><path d="M47.5,58 L60.5,58 Q62.5,66 60.5,73 Q58.5,80 54,87.5 Q49.5,80 47.5,73 Q45.5,66 47.5,58 Z" fill="#FFF8DF"/></g></svg><span><b>Pilzlotse</b><span>dein erster Pilzguide</span></span></a>
-      <nav class="lnav" aria-label="Seitenbereiche"><a href="#ablauf">Ablauf</a><a href="#lernen">Lernen</a><a href="#preise">Preise</a><a href="#fragen">Fragen</a><a href="#umfrage" class="nav-survey" data-survey>Umfrage</a></nav>
+      <nav class="lnav" aria-label="Seitenbereiche"><a href="#preise">Preise</a><a href="#ablauf">Ablauf</a><a href="#lernen">Lernen</a><a href="#fragen">Fragen</a><a href="#umfrage" class="nav-survey" data-survey>Umfrage</a></nav>
       <span class="tag">Studienprojekt der Hochschule Karlsruhe</span>
     </div>
 
     <div class="hgrid">
       <div>
         <span class="eyebrow">In Entwicklung · für die nächste Pilzsaison</span>
-        <h1>Deine erste Pilztour.<br>Schritt für Schritt.</h1>
-        <p class="lead">Pilzlotse begleitet dich durch deine erste Tour: mit einem Kapitel aus einem bewährten Pilzbuch lernen, einen passenden Wald finden, Pilze entdecken und zum Schluss deine Funde bei einer Pilzberatung prüfen lassen.</p>
+        <h1>Deine erste Pilztour.<br>Ohne Rätselraten.</h1>
+        <p class="lead">Pilzlotse nimmt dich an die Hand – vom ersten Kapitel bis zur Pilzberatung.</p>
+        <ul class="promise">
+          <li><span class="pi" aria-hidden="true">📖</span><span><b>Wissen aus echten Pilzbüchern</b>, Kapitel für Kapitel</span></li>
+          <li><span class="pi" aria-hidden="true">🌲</span><span><b>Der passende Wald</b> in deiner Nähe, mit Rundweg</span></li>
+          <li><span class="pi" aria-hidden="true">🔍</span><span><b>Wir lotsen dich zur Pilzberatung</b>, die deine Funde prüft</span></li>
+        </ul>
         <p class="hdisc" role="note"><span aria-hidden="true">⚠️</span><span><b>Keine Verzehrfreigabe:</b> Eine Bestimmung per Foto, App oder auf anderem Weg darf nie als Freigabe zum Essen genutzt werden.</span></p>
         <div class="hero-links">
           <button type="button" class="hlk demo" data-try-demo><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>App-Vorschau ausprobieren</button>
@@ -1406,7 +1432,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <div class="phone-col" id="phoneHome">
         <p class="ph-badge"><span class="dot" aria-hidden="true"></span>Interaktive Vorschau – klick dich durch</p>
         <div class="phone" id="phone"><div class="screen"><div class="app" id="app" aria-label="Klickbare Vorschau der Pilzlotse-App"></div></div></div>
-        <p class="ph-cap"><b>Alles im Handy ist klickbar:</b> Kapitel lesen, Wald finden, Route planen, Funde eintragen – bis zur Pilzberatung.<br><small>Vorschau mit Beispielinhalten, keine Bestimmungshilfe.</small></p>
+        <p class="ph-cap"><b>Probier’s aus:</b> Alles im Handy ist klickbar.<br><small>Vorschau mit Beispielinhalten, keine Bestimmungshilfe.</small></p>
         <button type="button" class="btn btn-ghost demo-cta" data-demo-open>▶ App im Vollbild ausprobieren</button>
       </div>
     </div>
@@ -1414,17 +1440,37 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </header>
 
 <main>
+<section id="preise" class="sec2">
+  <div class="wrap">
+    <span class="eyebrow dim">Preise</span>
+    <h2 class="h2">Kostenlos starten. Tiefer lernen, wenn du willst.</h2>
+    <p class="intro">Grundregeln und Notfall-Infos sind immer kostenlos. Mehr Kapitel, wenn du Lust drauf hast.</p>
+    <div class="prices">
+      <div class="pcard" data-plan="kostenlos"><h3>Erste Tour</h3><div class="amt">0 €</div>
+        <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Tipps für deine erste Tour</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Hinweise zu Schutzgebieten und Sammelregeln</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Lernfortschritt und Funde festhalten</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Nächste Pilzberatung finden</span></li></ul>
+        <button type="button" class="btn btn-ghost" data-fd="kostenlos" data-src="preise">Kostenlos starten</button></div>
+      <div class="pcard" data-plan="kapitel"><h3>Zusatzkapitel</h3><div class="amt">2 €<small>je Kapitel</small></div>
+        <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Ein vertiefendes Kapitel aus mehreren Fachbüchern, z. B. „Lamellen oder Leisten?“</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Dauerhaft freigeschaltet, auch offline</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Lesezeichen für dein Nachschlagewerk</span></li></ul>
+        <button type="button" class="btn btn-ghost" data-fd="kapitel" data-src="preise">Kapitel freischalten</button></div>
+      <div class="pcard" data-plan="saisonpass"><span class="ptag">Für die ganze Saison</span><h3>Saisonpass</h3><div class="amt">20 €<small>pro Saison</small></div>
+        <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Alle Zusatzkapitel der Saison</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Auszüge aus mehreren Fachbüchern</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Keine automatische Verlängerung</span></li></ul>
+        <button type="button" class="btn btn-lime" data-fd="saisonpass" data-src="preise">Saisonpass sichern</button></div>
+    </div>
+    <p class="pnote">Geplante Preise. Pilzlotse ist in Entwicklung, es wird nichts berechnet. Das ganze Buch bekommst du weiterhin direkt beim Verlag.</p>
+  </div>
+</section>
+
 <section id="ablauf">
   <div class="wrap">
     <span class="eyebrow dim">Ablauf</span>
-    <h2 class="h2">So begleitet dich Pilzlotse</h2>
-    <p class="intro">Kein Vorwissen nötig. Du gehst die Schritte in deinem Tempo durch.</p>
+    <h2 class="h2">5 Schritte bis zur ersten Tour</h2>
+    <p class="intro">Kein Vorwissen nötig. Einfach loslegen.</p>
     <div class="cards5">
-      <div class="scard"><span class="num">1</span><h3>Grundlagen und Pilze kennenlernen</h3><p>Du startest mit den Grundregeln und einem Kapitel aus einem bewährten Pilzbuch, zum Beispiel zu Röhrlingen.</p></div>
-      <div class="scard"><span class="num">2</span><h3>Passenden Wald finden</h3><p>Waldstücke in deiner Nähe, in denen die Pilze aus deinem Kapitel wachsen, mit Hinweisen zu Schutzgebieten und Sammelregeln.</p></div>
-      <div class="scard"><span class="num">3</span><h3>Route planen</h3><p>Parkplatz und Rundweg, passend zu deiner Zeit. Offline gespeichert, denn im Wald gibt es oft kein Netz.</p></div>
-      <div class="scard"><span class="num">4</span><h3>Pilze entdecken</h3><p>Unterwegs Pilze finden, fotografieren und Lesezeichen zu passenden Buchstellen setzen. Deine Funde bleiben privat.</p></div>
-      <div class="scard last"><span class="num">5</span><h3>Zur Pilzberatung</h3><p>Jede Tour endet mit dem Weg zur nächsten Pilzberatung, wo Fachleute deine Funde vor Ort prüfen.</p></div>
+      <div class="scard"><span class="num">1</span><h3>Lernen</h3><p>Grundregeln und ein Kapitel, zum Beispiel Röhrlinge.</p></div>
+      <div class="scard"><span class="num">2</span><h3>Wald finden</h3><p>Wo deine Pilze wachsen, mit Hinweisen zu Schutzgebieten.</p></div>
+      <div class="scard"><span class="num">3</span><h3>Route planen</h3><p>Parkplatz und Rundweg, offline gespeichert.</p></div>
+      <div class="scard"><span class="num">4</span><h3>Entdecken</h3><p>Funde fotografieren, Buchstellen merken. Alles bleibt privat.</p></div>
+      <div class="scard last"><span class="num">5</span><h3>Prüfen lassen</h3><p>Wir lotsen dich zur nächsten Pilzberatung, dort werden deine Funde geprüft.</p></div>
     </div>
   </div>
 </section>
@@ -1433,13 +1479,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <div class="wrap two">
     <div>
       <span class="eyebrow dim">Lernen</span>
-      <h2 class="h2">Lernen mit<br>echten Pilzbüchern</h2>
-      <p class="intro">Die Lerninhalte sollen auf bewährten Pilzbüchern aufbauen. Dafür wollen wir mit Verlagen und mit Pilzsachverständigen zusammenarbeiten, die selbst Bücher geschrieben haben.</p>
+      <h2 class="h2">Dein Pilzbuch wächst<br>mit jedem Fund</h2>
+      <p class="intro">Kapitel aus bewährten Pilzbüchern, direkt in der App.</p>
       <div class="list">
-        <div class="li"><span class="num">1</span><div><h3>Kapitel direkt in der App lesen</h3><p>Du liest einzelne Kapitel genau dann, wenn du sie brauchst: vor der Tour zu Hause oder unterwegs im Wald.</p></div></div>
-        <div class="li"><span class="num">2</span><div><h3>Lesezeichen an deinen Funden</h3><p>Zu jedem Fund setzt du Lesezeichen auf die passenden Textstellen im Buch.</p></div></div>
-        <div class="li"><span class="num">3</span><div><h3>Dein persönliches Nachschlagewerk</h3><p>Mit der Zeit sammelst du zu jedem Pilz die Stellen, die für dich wichtig waren.</p></div></div>
-        <div class="li"><span class="num">4</span><div><h3>Tiefer einsteigen mit dem ganzen Buch</h3><p>Wenn dich ein Thema packt, bekommst du das ganze Buch direkt beim Verlag oder bei der Autorin oder dem Autor.</p></div></div>
+        <div class="li"><span class="num">1</span><div><h3>Lesen, wenn du es brauchst</h3><p>Zu Hause oder im Wald, auch ohne Netz.</p></div></div>
+        <div class="li"><span class="num">2</span><div><h3>Lesezeichen an deinen Funden</h3><p>Die wichtigen Stellen landen direkt bei deinem Fund.</p></div></div>
+        <div class="li"><span class="num">3</span><div><h3>Lust auf mehr?</h3><p>Das ganze Buch gibt es beim Verlag.</p></div></div>
       </div>
     </div>
     <div>
@@ -1461,7 +1506,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <div>
       <span class="eyebrow dim">Sicherheit</span>
       <h2 class="h2">Lernen ja, raten nein</h2>
-      <p class="intro">Gerade am Anfang ist oft unklar, was du darfst und was nicht. Pilzlotse nimmt dich an die Hand: Mit einer App kann man Pilze nie sicher bestimmen. Wir zeigen dir, wo du Pilzsachverständige findest, welche Sammelregeln dir Orientierung geben und wie du das Bestimmen Stück für Stück lernst.</p>
+      <p class="intro">Was darfst du, was nicht? Pilzlotse nimmt dich an die Hand: Mit einer App kann man Pilze nie sicher bestimmen. Wir zeigen dir die Pilzberatung, die Sammelregeln und wie du Stück für Stück bestimmen lernst.</p>
       <div class="sos" id="notfall">
         <h3>Verdacht auf Pilzvergiftung?</h3>
         <p>Bei schweren Beschwerden sofort <a href="tel:112">112</a>. Sonst den Giftnotruf Baden-Württemberg: <a href="tel:+4976119240">0761 19240</a> (rund um die Uhr).</p>
@@ -1476,34 +1521,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
       </div>
     </div>
     <div class="list" style="margin-top:8px">
-      <div class="li"><span class="num">1</span><div><h3>Keine App kann Pilze sicher bestimmen</h3><p>Viele Speisepilze haben giftige Doppelgänger, und manche Merkmale erkennt man nur mit Mikroskop, Geruch oder Erfahrung. <b>Iss niemals Pilze, die nicht von einer Pilzsachverständigen oder einem Pilzsachverständigen vor Ort geprüft wurden.</b></p></div></div>
-      <div class="li"><span class="num">2</span><div><h3>Mit deinen Funden zur Pilzberatung</h3><p>Pilzlotse zeigt dir, wo die nächste Pilzberatung ist. Dort prüft eine Fachperson deine Funde, die den Pilz selbst in der Hand hat.</p></div></div>
-      <div class="li"><span class="num">3</span><div><h3>Sammelregeln als Orientierung</h3><p>Meist nur kleine Mengen für den eigenen Bedarf, oft etwa 1 kg pro Tag. In Schutzgebieten gelten strengere Regeln, Pilzlotse zeigt sie dir auf der Karte. Vor Ort gelten die Schilder.</p></div></div>
-      <div class="li"><span class="num">4</span><div><h3>Bestimmen Stück für Stück lernen</h3><p>Du lernst Merkmale und Verwechslungen kennen, Art für Art.</p></div></div>
-      <div class="li"><span class="num">5</span><div><h3>Deine Fundorte bleiben deine</h3><p>Funde und Fotos werden nicht veröffentlicht.</p></div></div>
+      <div class="li"><span class="num">1</span><div><h3>Keine App kann Pilze sicher bestimmen</h3><p>Viele Speisepilze haben giftige Doppelgänger. <b>Iss niemals Pilze, die nicht von einer Pilzsachverständigen oder einem Pilzsachverständigen vor Ort geprüft wurden.</b></p></div></div>
+      <div class="li"><span class="num">2</span><div><h3>Pilzsachverständige finden</h3><p>Die App zeigt dir die nächste Pilzberatung.</p></div></div>
+      <div class="li"><span class="num">3</span><div><h3>Sammelregeln als Orientierung</h3><p>Kleine Mengen für den eigenen Bedarf, oft etwa 1 kg pro Tag. In Schutzgebieten strengere Regeln. Vor Ort gelten die Schilder.</p></div></div>
+      <div class="li"><span class="num">4</span><div><h3>Stück für Stück bestimmen lernen</h3><p>Merkmale und Verwechslungen, Art für Art.</p></div></div>
+      <div class="li"><span class="num">5</span><div><h3>Deine Fundorte bleiben deine</h3><p>Nichts wird veröffentlicht.</p></div></div>
     </div>
   </div>
 </section>
 
-<section id="preise" class="sec2">
-  <div class="wrap">
-    <span class="eyebrow dim">Preise</span>
-    <h2 class="h2">Kostenlos starten.<br>Tiefer lernen, wenn du willst.</h2>
-    <p class="intro">Grundregeln, Warnungen vor Doppelgängern und Notfall-Infos bleiben immer kostenlos. Vertiefende Kapitel aus Partnerbüchern kannst du einzeln freischalten oder für die ganze Saison.</p>
-    <div class="prices">
-      <div class="pcard" data-plan="kostenlos"><h3>Erste Tour</h3><div class="amt">0 €</div>
-        <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Tipps für deine erste Tour</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Hinweise zu Schutzgebieten und Sammelregeln</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Lernfortschritt und Funde festhalten</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Nächste Pilzberatung finden</span></li></ul>
-        <button type="button" class="btn btn-ghost" data-fd="kostenlos" data-src="preise">Kostenlos starten</button></div>
-      <div class="pcard" data-plan="kapitel"><h3>Zusatzkapitel</h3><div class="amt">2 €<small>je Kapitel</small></div>
-        <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Ein vertiefendes Kapitel aus mehreren Fachbüchern, z. B. „Lamellen oder Leisten?“</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Dauerhaft freigeschaltet, auch offline</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Lesezeichen für dein Nachschlagewerk</span></li></ul>
-        <button type="button" class="btn btn-ghost" data-fd="kapitel" data-src="preise">Kapitel freischalten</button></div>
-      <div class="pcard" data-plan="saisonpass"><span class="ptag">Für die ganze Saison</span><h3>Saisonpass</h3><div class="amt">20 €<small>pro Saison</small></div>
-        <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Alle Zusatzkapitel der Saison</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Auszüge aus mehreren Fachbüchern</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Keine automatische Verlängerung</span></li></ul>
-        <button type="button" class="btn btn-lime" data-fd="saisonpass" data-src="preise">Saisonpass sichern</button></div>
-    </div>
-    <p class="pnote">Geplante Preise. Pilzlotse ist in Entwicklung, es wird nichts berechnet. Das ganze Buch bekommst du weiterhin direkt beim Verlag.</p>
-  </div>
-</section>
 
 <section id="umfrage" data-survey>
   <div class="wrap">
@@ -1511,8 +1537,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <div>
         <span class="eyebrow">Mitmachen</span>
         <h2>Hilf uns, Pilzlotse richtig zu bauen</h2>
-        <p>Wir wollen wissen, wie du ins Pilzesammeln einsteigen würdest und was dir dabei helfen würde. Deine Antworten fließen direkt in die Entwicklung ein.</p>
-        <p class="why">Pilzlotse ist ein Studienprojekt: Ohne eure Antworten wissen wir nicht, ob die Idee wirklich hilft.</p>
+        <p>Wie würdest du ins Pilzesammeln einsteigen? Deine Antworten bauen Pilzlotse mit.</p>
         <div class="meta"><span>anonym</span><span>rund 10 Minuten</span><span>auch ohne Pilzerfahrung</span></div>
       </div>
       <a class="btn btn-lime" data-survey-link data-src="section" target="_blank" rel="noopener">Zur Umfrage</a>
@@ -1627,10 +1652,10 @@ const CONFIG = {
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const params = new URLSearchParams(location.search);
-/* A/B-Test: A = /landingpage/ (ausführlich), B = /landingpage/kompakt/ (mehr Nutzerversprechen), Verteiler 50:50 unter /landingpage/test/.
+/* A/B-Test: A = /landingpage/lang/ (ausführlich), B = /landingpage/ (kompakt, mehr Nutzerversprechen; Pfade getauscht am 07.12.2026), Verteiler 50:50 unter /landingpage/test/.
    Die Variante steht in jedem Zählereignis (v) und als Präfix im Brevo-Feld KANAL (z. B. "B-instagram"). Ohne Cookies, nichts im Browser gespeichert.
-   Bestätigungen (doi_confirmed) landen immer auf /landingpage/ und zählen dort als A; maßgeblich für bestätigte Kontakte ist KANAL in Brevo. */
-const VARIANT = 'A';
+   Bestätigungen (doi_confirmed) landen immer auf /landingpage/ und zählen seit 07.12. dort als B; maßgeblich für bestätigte Kontakte ist KANAL in Brevo. */
+const VARIANT = 'B';
 const REF = (params.get('ref') || params.get('utm_source') || 'direkt').replace(/[^\w.-]/g, '').slice(0, 40) || 'direkt';
 const TEST = params.get('test') === '1';
 const T = { sid: Math.random().toString(36).slice(2, 10), log: [], counts: {} };
@@ -1640,7 +1665,7 @@ const SEND = new Set(['view', 'email_focus', 'group_select', 'submit_ok', 'submi
   'price_to_waitlist', 'cta_waitlist', 'survey_click', 'faq_open', 'demo_fullscreen', 'demo_to_waitlist', 'demo_paywall', 'demo_tour_done',
   'demo_wald_finden', 'demo_map_tiles', 'doi_confirmed']);
 function track(e, p) {
-  const ev = { e, p: p || null, ref: REF, sid: T.sid, t: new Date().toISOString(), v: 'landing-v20-A' };
+  const ev = { e, p: p || null, ref: REF, sid: T.sid, t: new Date().toISOString(), v: 'landing-v20b-B' };
   T.log.push(ev); T.counts[e] = (T.counts[e] || 0) + 1;
   if (CONFIG.trackingEndpoint && navigator.sendBeacon && SEND.has(e) && !TEST) {
     try { navigator.sendBeacon(CONFIG.trackingEndpoint, new Blob([JSON.stringify(ev)], { type: 'text/plain;charset=UTF-8' })); } catch (_) {}
@@ -1728,10 +1753,13 @@ function setupForm() {
 }
 function showSuccess(mail, stored) {
   const ok = $('#wlOk'); const doi = CONFIG.waitlist.doubleOptIn && stored;
-  ok.innerHTML = `<h2>Danke, du bist fast dabei!</h2>
-    <p>${doi ? `Wir haben dir eine Mail an <b>${esc(mail)}</b> geschickt. Bitte bestätige deine Anmeldung über den Link darin.</p><p class="spamhint" style="font-size:14px;opacity:.85">Keine Mail da? Schau im Spam-Ordner nach. Absender: <b>${esc(CONFIG.waitlist.sender || 'hallo@pilzlotse.de')}</b>` : 'Du stehst auf der Warteliste. Wir melden uns, sobald du Pilzlotse testen kannst.'}</p>
-    ${stored ? '' : '<p class="testflag">Testversion: Diese Anmeldung wurde nicht gespeichert, weil noch kein Wartelisten-Dienst eingerichtet ist.</p>'}
-    ${surveyActive() ? `<div class="box"><h3>Magst du uns noch 10 Minuten schenken?</h3><p>Mit unserer anonymen Umfrage hilfst du uns, Pilzlotse so zu bauen, dass es dir beim Einstieg wirklich hilft.</p><a class="btn btn-lime" href="${esc(CONFIG.surveyUrl)}" target="_blank" rel="noopener" data-survey-link data-src="nach_anmeldung">Zur Umfrage</a></div>` : ''}`;
+  ok.innerHTML = doi
+    ? `<h2>Fast geschafft! 📬</h2>
+    <ol class="steps"><li><span class="n">1</span><span>Mail öffnen<small>an ${esc(mail)}</small></span></li><li><span class="n">2</span><span>„Anmeldung bestätigen“ klicken</span></li></ol>
+    <p class="hint">Nichts da? Spam-Ordner prüfen.</p>`
+    : `<h2>Du bist dabei! 🍄</h2><p>Wir melden uns, sobald du Pilzlotse testen kannst.</p>`;
+  ok.innerHTML += (stored ? '' : '<p class="testflag">Testversion: Diese Anmeldung wurde nicht gespeichert.</p>')
+    + (surveyActive() ? `<div class="box2"><div><b>Noch 10 Minuten?</b><span>Anonyme Umfrage · hilft uns beim Bauen</span></div><a class="btn btn-lime" href="${esc(CONFIG.surveyUrl)}" target="_blank" rel="noopener" data-survey-link data-src="nach_anmeldung">Zur Umfrage →</a></div>` : '');
   $('#wlForm').hidden = true; ok.hidden = false; ok.focus();
 }
 
@@ -1810,7 +1838,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!legalComplete() || !CONFIG.waitlist.endpoint) console.warn('Pilzlotse-Landingpage: Vor der Veröffentlichung CONFIG ergänzen (Wartelisten-Dienst, Impressum).');
   track('view', { mobile: matchMedia('(max-width:560px)').matches });
 });
-
 
 /* ---------- Preise und Fake-Door (v3) ----------
    Klick auf ein Preisangebot öffnet einen ehrlichen Hinweis: Es gibt das Angebot noch nicht, es wird nichts berechnet.

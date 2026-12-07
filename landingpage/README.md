@@ -12,14 +12,17 @@ Fake-Door-Landingpage für das Hochschulprojekt (Inno/EP): Sie testet, ob Einste
 
 | Variante | Adresse | Datei | Inhalt |
 |---|---|---|---|
-| A | `/landingpage/` | `index.html` | v20, ausführliche Texte |
-| B | `/landingpage/kompakt/` | `kompakt/index.html` | v20b, kürzer, drei Nutzerversprechen im Hero, Preise direkt unter dem Hero, `noindex` |
+| A | `/landingpage/lang/` | `lang/index.html` | v20, ausführliche Texte, `noindex` |
+| B | `/landingpage/` | `index.html` | v20b, kürzer, drei Nutzerversprechen im Hero, Preise direkt unter dem Hero |
 | Verteiler | `/landingpage/test/` | `test/index.html` | schickt jeden Aufruf zufällig 50:50 auf A oder B, `?ref=` bleibt erhalten, nichts wird gespeichert |
+| alt | `/landingpage/kompakt/` | `kompakt/index.html` | leitet auf `/landingpage/` weiter (alte Adresse von B bis 07.12.2026) |
+
+Pfade am 07.12.2026 getauscht: Die kompakte Seite (B) ist jetzt die Hauptadresse, die ausführliche (A) liegt unter `lang/`. Die Variantenbuchstaben und Zählwerte bleiben gleich.
 
 - Für einen fairen Vergleich in Posts und QR-Codes den Verteiler verlinken, z. B. `…/landingpage/test/?ref=instagram`.
 - Zählereignisse tragen `v: landing-v20-A` bzw. `landing-v20b-B`; im Brevo-Feld KANAL steht die Variante als Präfix, z. B. `B-instagram`.
 - Klickdummy (beide Varianten): „Fund festhalten“ nach SSD-Logik 04.12. – Foto, Merkmalsliste, Fotoerkennung (KI, Ausbau, erst nach den Merkmalen), Verwechslungskarten (auch im gespeicherten Fund), stehen gelassen als Voreinstellung bzw. In den Pilzkorb; feste Leiste mit Korb-Regler und Speichern. Beispielfunde: Steinpilz, Marone, Birkenpilz, Rotkappe.
-- Bestätigungen leitet Brevo immer auf `/landingpage/?bestaetigt=1` zurück; `doi_confirmed` zählt daher als A. Für bestätigte Kontakte je Variante KANAL in Brevo auswerten.
+- Bestätigungen leitet Brevo immer auf `/landingpage/?bestaetigt=1` zurück; `doi_confirmed` zählt daher seit 07.12. als B (vorher als A). Für bestätigte Kontakte je Variante KANAL in Brevo auswerten.
 
 ## Warteliste und Zählung
 

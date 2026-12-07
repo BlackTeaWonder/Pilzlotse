@@ -36,8 +36,9 @@ jobs:
           mkdir -p _site/landingpage
           cp -r www/. _site/
           cp landingpage/index.html _site/landingpage/index.html
-          mkdir -p _site/landingpage/kompakt _site/landingpage/test
+          mkdir -p _site/landingpage/kompakt _site/landingpage/test _site/landingpage/lang
           cp landingpage/kompakt/index.html _site/landingpage/kompakt/index.html
+          cp landingpage/lang/index.html _site/landingpage/lang/index.html
           cp landingpage/test/index.html _site/landingpage/test/index.html
 
       - uses: actions/upload-pages-artifact@v3
