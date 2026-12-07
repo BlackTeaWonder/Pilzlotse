@@ -9,7 +9,7 @@
 /* A/B-Verteiler: schickt jeden Aufruf zufällig (50:50) auf Variante A oder B weiter.
    Parameter wie ?ref=instagram bleiben erhalten. Es wird nichts gespeichert. */
 (function () {
-  var target = Math.random() < 0.5 ? '../' : '../kompakt/';
+  var target = Math.random() < 0.5 ? '../lang/' : '../';
   location.replace(target + location.search + location.hash);
 })();
 </script>
