@@ -132,6 +132,11 @@ section{padding:100px 0}
 .sos p{font-size:15px;color:var(--text);margin-top:6px}
 .sos ul{margin:10px 0 0 18px;font-size:15px;color:var(--text);line-height:1.55}
 .sos a{color:var(--lime);font-weight:700;white-space:nowrap}
+.sos details{margin-top:12px;border-top:1px solid rgba(232,130,107,.3);padding-top:10px}
+.sos summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:15px;color:#F6C9BC}
+.sos summary::-webkit-details-marker{display:none}
+.sos summary::after{content:'+';font-size:22px;font-weight:400;line-height:1;transition:transform .2s}
+.sos details[open] summary::after{transform:rotate(45deg)}
 .survey{background:linear-gradient(135deg,#17261C,#101912);border:1px solid var(--line);border-radius:var(--r2);padding:40px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
 .survey h2{font-size:clamp(26px,2.8vw,34px);margin:8px 0 10px}
 .survey p{color:var(--text);max-width:600px}
@@ -1453,21 +1458,24 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <div>
       <span class="eyebrow dim">Sicherheit</span>
       <h2 class="h2">Lernen ja, raten nein</h2>
-      <p class="intro">Pilzlotse hilft dir beim Entdecken und Lernen. Es geht nicht um die Essbarkeit, sondern darum, deine Funde festzuhalten und sie von Pilzsachverständigen prüfen zu lassen.</p>
+      <p class="intro">Mit einer App kann man Pilze nie sicher bestimmen. Pilzlotse sagt dir deshalb nie, ob ein Pilz essbar ist. Stattdessen zeigen wir dir, wo du Pilzsachverständige findest, und wie du das Bestimmen Stück für Stück lernst.</p>
       <div class="sos" id="notfall">
         <h3>Verdacht auf Pilzvergiftung?</h3>
         <p>Bei schweren Beschwerden sofort <a href="tel:112">112</a>. Sonst den Giftnotruf Baden-Württemberg: <a href="tel:+4976119240">0761 19240</a> (rund um die Uhr).</p>
-        <ul>
-          <li>Pilzreste, Putzabfälle oder Erbrochenes aufheben und mitnehmen.</li>
-          <li>Kein Erbrechen herbeiführen, keine Hausmittel wie Milch oder Salzwasser.</li>
-          <li>Beschwerden können erst viele Stunden nach dem Essen beginnen. Gerade das kann auf eine gefährliche Vergiftung hindeuten.</li>
-        </ul>
+        <details>
+          <summary>Was du außerdem tun solltest</summary>
+          <ul>
+            <li>Pilzreste, Putzabfälle oder Erbrochenes aufheben und mitnehmen.</li>
+            <li>Kein Erbrechen herbeiführen, keine Hausmittel wie Milch oder Salzwasser.</li>
+            <li>Beschwerden können erst viele Stunden nach dem Essen beginnen. Gerade das kann auf eine gefährliche Vergiftung hindeuten.</li>
+          </ul>
+        </details>
       </div>
     </div>
     <div class="list" style="margin-top:8px">
-      <div class="li"><span class="num">1</span><div><h3>Keine App kann Pilze sicher bestimmen</h3><p>Viele Speisepilze haben giftige Doppelgänger, und manche Merkmale erkennt man nur mit Mikroskop, Geruch oder Erfahrung. <b>Iss niemals Pilze, die nicht von einer Pilzsachverständigen oder einem Pilzsachverständigen vor Ort geprüft wurden.</b> Inhalte in Pilzlotse dienen dem Lernen, nicht der Bestimmung.</p></div></div>
-      <div class="li"><span class="num">2</span><div><h3>Keine Aussage zur Essbarkeit</h3><p>Die App ordnet Merkmale ein und erklärt sie. Ein Urteil über den Speisewert gibt es nicht.</p></div></div>
-      <div class="li"><span class="num">3</span><div><h3>Pilzberatung als fester letzter Schritt</h3><p>Pilzlotse zeigt dir, wo die nächste Pilzberatung ist.</p></div></div>
+      <div class="li"><span class="num">1</span><div><h3>Keine App kann Pilze sicher bestimmen</h3><p>Viele Speisepilze haben giftige Doppelgänger, und manche Merkmale erkennt man nur mit Mikroskop, Geruch oder Erfahrung. <b>Iss niemals Pilze, die nicht von einer Pilzsachverständigen oder einem Pilzsachverständigen vor Ort geprüft wurden.</b> Auch nicht, wenn du dir sicher bist.</p></div></div>
+      <div class="li"><span class="num">2</span><div><h3>Pilzsachverständige in deiner Nähe finden</h3><p>Pilzlotse zeigt dir, wo die nächste Pilzberatung ist. Dort prüft eine Fachperson deine Funde, die den Pilz selbst in der Hand hat.</p></div></div>
+      <div class="li"><span class="num">3</span><div><h3>Bestimmen Stück für Stück lernen</h3><p>Du lernst Merkmale und Verwechslungen kennen, Art für Art. Eine Aussage zur Essbarkeit gibt es dabei nie.</p></div></div>
       <div class="li"><span class="num">4</span><div><h3>Deine Fundorte bleiben deine</h3><p>Funde und Fotos werden nicht veröffentlicht.</p></div></div>
     </div>
   </div>
