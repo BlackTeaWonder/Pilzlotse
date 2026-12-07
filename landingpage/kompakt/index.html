@@ -49,6 +49,8 @@ p{margin:0}
 .hgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:start;padding:34px 0 96px}
 .hero h1{font-size:clamp(38px,5vw,58px);letter-spacing:-.01em;margin:14px 0 18px}
 .lead{font-size:19px;color:var(--text);max-width:600px}
+.hdisc{display:flex;gap:10px;align-items:flex-start;max-width:600px;margin-top:18px;padding:10px 14px;border:1px solid rgba(232,130,107,.4);background:rgba(232,130,107,.08);border-radius:12px;font-size:14.5px;line-height:1.45;color:var(--text)}
+.hdisc b{color:#F6C9BC}
 /* Variante kompakt: drei Versprechen im Hero */
 .promise{list-style:none;display:flex;flex-direction:column;gap:10px;margin:22px 0 4px;padding:0}
 .promise li{display:flex;align-items:center;gap:12px;font-size:17px;color:var(--text)}
@@ -147,6 +149,11 @@ section{padding:100px 0}
 .sos p{font-size:15px;color:var(--text);margin-top:6px}
 .sos ul{margin:10px 0 0 18px;font-size:15px;color:var(--text);line-height:1.55}
 .sos a{color:var(--lime);font-weight:700;white-space:nowrap}
+.sos details{margin-top:12px;border-top:1px solid rgba(232,130,107,.3);padding-top:10px}
+.sos summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:15px;color:#F6C9BC}
+.sos summary::-webkit-details-marker{display:none}
+.sos summary::after{content:'+';font-size:22px;font-weight:400;line-height:1;transition:transform .2s}
+.sos details[open] summary::after{transform:rotate(45deg)}
 .survey{background:linear-gradient(135deg,#17261C,#101912);border:1px solid var(--line);border-radius:var(--r2);padding:40px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
 .survey h2{font-size:clamp(26px,2.8vw,34px);margin:8px 0 10px}
 .survey p{color:var(--text);max-width:600px}
@@ -1389,8 +1396,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <ul class="promise">
           <li><span class="pi" aria-hidden="true">📖</span><span><b>Wissen aus echten Pilzbüchern</b>, Kapitel für Kapitel</span></li>
           <li><span class="pi" aria-hidden="true">🌲</span><span><b>Der passende Wald</b> in deiner Nähe, mit Rundweg</span></li>
-          <li><span class="pi" aria-hidden="true">🔍</span><span><b>Fachleute prüfen deine Funde</b> bei der Pilzberatung</span></li>
+          <li><span class="pi" aria-hidden="true">🔍</span><span><b>Wir lotsen dich zur Pilzberatung</b>, die deine Funde prüft</span></li>
         </ul>
+        <p class="hdisc" role="note"><span aria-hidden="true">⚠️</span><span><b>Keine Verzehrfreigabe:</b> Eine Bestimmung per Foto, App oder auf anderem Weg darf nie als Freigabe zum Essen genutzt werden.</span></p>
         <div class="hero-links">
           <button type="button" class="hlk demo" data-try-demo><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>App-Vorschau ausprobieren</button>
           <a class="hlk srv" data-survey data-survey-link data-src="hero" target="_blank" rel="noopener"><span aria-hidden="true">📝</span>Zur Umfrage · 10 Min.</a>
@@ -1463,7 +1471,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <div class="scard"><span class="num">2</span><h3>Wald finden</h3><p>Wo deine Pilze wachsen, mit Hinweisen zu Schutzgebieten.</p></div>
       <div class="scard"><span class="num">3</span><h3>Route planen</h3><p>Parkplatz und Rundweg, offline gespeichert.</p></div>
       <div class="scard"><span class="num">4</span><h3>Entdecken</h3><p>Funde fotografieren, Buchstellen merken. Alles bleibt privat.</p></div>
-      <div class="scard last"><span class="num">5</span><h3>Prüfen lassen</h3><p>Ab zur Pilzberatung: Fachleute schauen sich deine Funde an.</p></div>
+      <div class="scard last"><span class="num">5</span><h3>Prüfen lassen</h3><p>Wir lotsen dich zur nächsten Pilzberatung, dort werden deine Funde geprüft.</p></div>
     </div>
   </div>
 </section>
@@ -1499,22 +1507,26 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <div>
       <span class="eyebrow dim">Sicherheit</span>
       <h2 class="h2">Lernen ja, raten nein</h2>
-      <p class="intro">Pilzlotse hilft dir beim Entdecken und Lernen. Es geht nicht um die Essbarkeit, sondern darum, deine Funde festzuhalten und sie von Pilzsachverständigen prüfen zu lassen.</p>
+      <p class="intro">Was darfst du, was nicht? Pilzlotse nimmt dich an die Hand: Mit einer App kann man Pilze nie sicher bestimmen. Wir zeigen dir die Pilzberatung, die Sammelregeln und wie du Stück für Stück bestimmen lernst.</p>
       <div class="sos" id="notfall">
         <h3>Verdacht auf Pilzvergiftung?</h3>
         <p>Bei schweren Beschwerden sofort <a href="tel:112">112</a>. Sonst den Giftnotruf Baden-Württemberg: <a href="tel:+4976119240">0761 19240</a> (rund um die Uhr).</p>
-        <ul>
-          <li>Pilzreste, Putzabfälle oder Erbrochenes aufheben und mitnehmen.</li>
-          <li>Kein Erbrechen herbeiführen, keine Hausmittel wie Milch oder Salzwasser.</li>
-          <li>Beschwerden können erst viele Stunden nach dem Essen beginnen. Gerade das kann auf eine gefährliche Vergiftung hindeuten.</li>
-        </ul>
+        <details>
+          <summary>Was du außerdem tun solltest</summary>
+          <ul>
+            <li>Pilzreste, Putzabfälle oder Erbrochenes aufheben und mitnehmen.</li>
+            <li>Kein Erbrechen herbeiführen, keine Hausmittel wie Milch oder Salzwasser.</li>
+            <li>Beschwerden können erst viele Stunden nach dem Essen beginnen. Gerade das kann auf eine gefährliche Vergiftung hindeuten.</li>
+          </ul>
+        </details>
       </div>
     </div>
     <div class="list" style="margin-top:8px">
       <div class="li"><span class="num">1</span><div><h3>Keine App kann Pilze sicher bestimmen</h3><p>Viele Speisepilze haben giftige Doppelgänger. <b>Iss niemals Pilze, die nicht von einer Pilzsachverständigen oder einem Pilzsachverständigen vor Ort geprüft wurden.</b></p></div></div>
-      <div class="li"><span class="num">2</span><div><h3>Kein Urteil über den Speisewert</h3><p>Pilzlotse erklärt Merkmale. Ob du einen Pilz essen kannst, sagt die App nie.</p></div></div>
-      <div class="li"><span class="num">3</span><div><h3>Pilzberatung als Ziel</h3><p>Die App zeigt dir die nächste Beratung.</p></div></div>
-      <div class="li"><span class="num">4</span><div><h3>Deine Fundorte bleiben deine</h3><p>Nichts wird veröffentlicht.</p></div></div>
+      <div class="li"><span class="num">2</span><div><h3>Pilzsachverständige finden</h3><p>Die App zeigt dir die nächste Pilzberatung.</p></div></div>
+      <div class="li"><span class="num">3</span><div><h3>Sammelregeln als Orientierung</h3><p>Kleine Mengen für den eigenen Bedarf, oft etwa 1 kg pro Tag. In Schutzgebieten strengere Regeln. Vor Ort gelten die Schilder.</p></div></div>
+      <div class="li"><span class="num">4</span><div><h3>Stück für Stück bestimmen lernen</h3><p>Merkmale und Verwechslungen, Art für Art.</p></div></div>
+      <div class="li"><span class="num">5</span><div><h3>Deine Fundorte bleiben deine</h3><p>Nichts wird veröffentlicht.</p></div></div>
     </div>
   </div>
 </section>
