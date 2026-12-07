@@ -48,6 +48,8 @@ p{margin:0}
 .hgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:start;padding:34px 0 96px}
 .hero h1{font-size:clamp(38px,5vw,58px);letter-spacing:-.01em;margin:14px 0 18px}
 .lead{font-size:19px;color:var(--text);max-width:600px}
+.hdisc{display:flex;gap:10px;align-items:flex-start;max-width:600px;margin-top:18px;padding:10px 14px;border:1px solid rgba(232,130,107,.4);background:rgba(232,130,107,.08);border-radius:12px;font-size:14.5px;line-height:1.45;color:var(--text)}
+.hdisc b{color:#F6C9BC}
 
 /* Wartelisten-Karte */
 .wl{margin-top:34px;background:rgba(15,23,18,.88);backdrop-filter:blur(6px);border:1px solid var(--line2);border-radius:var(--r2);padding:28px;max-width:620px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -1369,6 +1371,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <span class="eyebrow">In Entwicklung · für die nächste Pilzsaison</span>
         <h1>Deine erste Pilztour.<br>Schritt für Schritt.</h1>
         <p class="lead">Pilzlotse begleitet dich durch deine erste Tour: mit einem Kapitel aus einem bewährten Pilzbuch lernen, einen passenden Wald finden, Pilze entdecken und zum Schluss deine Funde bei einer Pilzberatung prüfen lassen.</p>
+        <p class="hdisc" role="note"><span aria-hidden="true">⚠️</span><span><b>Keine Verzehrfreigabe:</b> Eine Bestimmung per Foto, App oder auf anderem Weg darf nie als Freigabe zum Essen genutzt werden.</span></p>
         <div class="hero-links">
           <button type="button" class="hlk demo" data-try-demo><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>App-Vorschau ausprobieren</button>
           <a class="hlk srv" data-survey data-survey-link data-src="hero" target="_blank" rel="noopener"><span aria-hidden="true">📝</span>Zur Umfrage · 10 Min.</a>
