@@ -27,7 +27,7 @@ jobs:
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - uses: actions/configure-pages@v5
 
@@ -41,7 +41,7 @@ jobs:
           cp landingpage/lang/index.html _site/landingpage/lang/index.html
           cp landingpage/test/index.html _site/landingpage/test/index.html
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site/
 
