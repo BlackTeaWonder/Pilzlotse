@@ -56,6 +56,7 @@ p{margin:0}
 .wl{margin-top:34px;background:rgba(15,23,18,.88);backdrop-filter:blur(6px);border:1px solid var(--line2);border-radius:var(--r2);padding:28px;max-width:620px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .wl h2{font-size:24px}
 .wl .sub{color:var(--muted);font-size:15px;margin:4px 0 18px}
+.uni-note{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
 .row{display:flex;gap:12px}
 .inp{flex:1;min-width:0;height:56px;border-radius:12px;border:1.5px solid var(--line2);background:#0B110D;color:var(--text);padding:0 18px;font:inherit;font-size:17px}
 .inp::placeholder{color:#6E7B6A}
@@ -1381,13 +1382,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <div class="wl" id="warteliste">
           <form id="wlForm" novalidate>
             <h2>Auf die Warteliste</h2>
-            <p class="sub">Wir melden uns, sobald du Pilzlotse testen kannst.</p>
+            <p class="sub">Wir halten dich auf dem Laufenden, ob es weitergeht.</p>
             <label class="vh" for="email">E-Mail-Adresse</label>
             <div class="row">
               <input class="inp" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="deine@email.de" required aria-describedby="errEmail">
               <button class="btn btn-lime" id="wlBtn" type="submit">Eintragen</button>
             </div>
             <p class="err" id="errEmail" role="alert"></p>
+            <p class="uni-note"><span aria-hidden="true">🎓</span> Pilzlotse ist ein Studienprojekt der Hochschule Karlsruhe. Die Seite dient Forschungszwecken, ein Release ist derzeit nicht geplant. Mit der Anmeldung erfährst du, ob es weitergeht.</p>
             <p class="q" id="qLabel">Mit wem willst du losgehen? <span>(freiwillig)</span></p>
             <div class="chips" role="group" aria-labelledby="qLabel" id="groupChips">
               <button type="button" class="chip" aria-pressed="false" data-v="allein">allein</button>
@@ -1526,7 +1528,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <div class="faq">
       <span class="eyebrow dim">Fragen</span>
       <h2 class="h2" style="margin-bottom:26px">Häufige Fragen</h2>
-      <details><summary>Wann kann ich Pilzlotse nutzen?</summary><p>Pilzlotse entsteht gerade als Studienprojekt an der Hochschule Karlsruhe. Wer auf der Warteliste steht, erfährt als Erstes, wann es eine Testversion gibt.</p></details>
+      <details><summary>Wann kann ich Pilzlotse nutzen?</summary><p>Pilzlotse entsteht gerade als Studienprojekt an der Hochschule Karlsruhe. Ein Release ist derzeit nicht geplant. Wer auf der Warteliste steht, erfährt als Erstes, ob es weitergeht.</p></details>
       <details><summary>Sagt mir Pilzlotse, ob ein Pilz essbar ist?</summary><p>Nein, und das ist Absicht. Pilzlotse erklärt Merkmale und zeigt dir den Weg zur nächsten Pilzberatung. Die Entscheidung über den Speisewert trifft immer eine Fachperson, die den Pilz selbst in der Hand hat. Iss niemals Pilze, die nicht von einer Pilzsachverständigen oder einem Pilzsachverständigen vor Ort geprüft wurden.</p></details>
       <details><summary>Woher kommen die Lerninhalte?</summary><p>Die Inhalte sollen auf bewährten Pilzbüchern aufbauen, in Zusammenarbeit mit Verlagen und Pilzsachverständigen, die selbst Bücher geschrieben haben. Wir schreiben also keine eigenen Bestimmungstexte, sondern bringen Fachwissen aus diesen Büchern in die App.</p></details>
       <details><summary>Was kostet die App?</summary><p>Die erste Tour, die Grundregeln und die Notfall-Infos sollen kostenlos sein. Vertiefende Kapitel aus Partnerbüchern soll es einzeln für 2 € oder im Saisonpass für 20 € pro Saison geben, ohne automatische Verlängerung. Die Preise sind ein Entwurf; noch kann man nichts kaufen. Mehr unter <a href="#preise">Preise</a>.</p></details>
@@ -1686,7 +1688,7 @@ document.addEventListener('click', e => {
 /* ---------- Warteliste ---------- */
 let group = '';
 function consentText() {
-  return 'Ich möchte per E-Mail erfahren, wann ich Pilzlotse testen kann. ' +
+  return 'Ich möchte per E-Mail erfahren, ob und wie es mit Pilzlotse weitergeht. ' +
     (CONFIG.waitlist.doubleOptIn ? 'Ich bekomme zuerst eine Mail zur Bestätigung und kann mich jederzeit abmelden. ' : 'Ich kann mich jederzeit abmelden. ') +
     'Mehr im <button type="button" data-dialog="datenschutz" style="background:none;border:0;padding:0;color:var(--lime);text-decoration:underline;font:inherit">Datenschutzhinweis</button>.';
 }
@@ -1730,7 +1732,7 @@ function setupForm() {
 function showSuccess(mail, stored) {
   const ok = $('#wlOk'); const doi = CONFIG.waitlist.doubleOptIn && stored;
   ok.innerHTML = `<h2>Danke, du bist fast dabei!</h2>
-    <p>${doi ? `Wir haben dir eine Mail an <b>${esc(mail)}</b> geschickt. Bitte bestätige deine Anmeldung über den Link darin.</p><p class="spamhint" style="font-size:14px;opacity:.85">Keine Mail da? Schau im Spam-Ordner nach. Absender: <b>${esc(CONFIG.waitlist.sender || 'hallo@pilzlotse.de')}</b>` : 'Du stehst auf der Warteliste. Wir melden uns, sobald du Pilzlotse testen kannst.'}</p>
+    <p>${doi ? `Wir haben dir eine Mail an <b>${esc(mail)}</b> geschickt. Bitte bestätige deine Anmeldung über den Link darin.</p><p class="spamhint" style="font-size:14px;opacity:.85">Keine Mail da? Schau im Spam-Ordner nach. Absender: <b>${esc(CONFIG.waitlist.sender || 'hallo@pilzlotse.de')}</b>` : 'Du stehst auf der Warteliste. Wir halten dich auf dem Laufenden, ob es weitergeht.'}</p>
     ${stored ? '' : '<p class="testflag">Testversion: Diese Anmeldung wurde nicht gespeichert, weil noch kein Wartelisten-Dienst eingerichtet ist.</p>'}
     ${surveyActive() ? `<div class="box"><h3>Magst du uns noch 10 Minuten schenken?</h3><p>Mit unserer anonymen Umfrage hilfst du uns, Pilzlotse so zu bauen, dass es dir beim Einstieg wirklich hilft.</p><a class="btn btn-lime" href="${esc(CONFIG.surveyUrl)}" target="_blank" rel="noopener" data-survey-link data-src="nach_anmeldung">Zur Umfrage</a></div>` : ''}`;
   $('#wlForm').hidden = true; ok.hidden = false; ok.focus();
@@ -1740,7 +1742,7 @@ function showSuccess(mail, stored) {
 function showConfirmed() {
   const ok = $('#wlOk');
   ok.innerHTML = `<h2>Danke, deine Anmeldung ist bestätigt!</h2>
-    <p>Du stehst jetzt auf der Warteliste. Wir melden uns, sobald du Pilzlotse testen kannst. Abmelden kannst du dich jederzeit über den Link in unseren Mails.</p>
+    <p>Du stehst jetzt auf der Warteliste. Wir halten dich auf dem Laufenden, ob es mit Pilzlotse weitergeht. Abmelden kannst du dich jederzeit über den Link in unseren Mails.</p>
     ${surveyActive() ? `<div class="box"><h3>Magst du uns noch 10 Minuten schenken?</h3><p>Mit unserer anonymen Umfrage hilfst du uns, Pilzlotse so zu bauen, dass es dir beim Einstieg wirklich hilft.</p><a class="btn btn-lime" href="${esc(CONFIG.surveyUrl)}" target="_blank" rel="noopener" data-survey-link data-src="nach_bestaetigung">Zur Umfrage</a></div>` : ''}`;
   $('#wlForm').hidden = true; ok.hidden = false;
   const wl = $('#warteliste'); if (wl) setTimeout(() => { wl.scrollIntoView({ behavior: 'smooth', block: 'center' }); ok.focus({ preventScroll: true }); }, 300);
@@ -1767,7 +1769,7 @@ const DIALOGS = {
     const w = CONFIG.waitlist;
     return ['Datenschutzhinweis', `${TEST ? '<p class="warn">Entwurf: vor der Veröffentlichung mit den tatsächlich genutzten Diensten abgleichen und prüfen lassen.</p>' : ''}
     <h3>Verantwortlich</h3>${legalBlock()}
-    <h3>Warteliste</h3><p>Wenn du dich einträgst, verarbeiten wir deine E-Mail-Adresse, deine freiwillige Angabe, mit wem du losgehen willst, gegebenenfalls das Preisangebot, das du angeklickt hast, und deine freiwillige Antwort zur Zahlungsbereitschaft, den Kanal, über den du auf diese Seite gekommen bist, welche von zwei Seitenvarianten du gesehen hast, und den Zeitpunkt der Anmeldung. Zweck: dich zu informieren, sobald du Pilzlotse testen kannst. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit widerrufen, zum Beispiel über den Abmeldelink in jeder Mail.</p>
+    <h3>Warteliste</h3><p>Wenn du dich einträgst, verarbeiten wir deine E-Mail-Adresse, deine freiwillige Angabe, mit wem du losgehen willst, gegebenenfalls das Preisangebot, das du angeklickt hast, und deine freiwillige Antwort zur Zahlungsbereitschaft, den Kanal, über den du auf diese Seite gekommen bist, welche von zwei Seitenvarianten du gesehen hast, und den Zeitpunkt der Anmeldung. Zweck: dich zu informieren, ob und wie es mit Pilzlotse weitergeht. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit widerrufen, zum Beispiel über den Abmeldelink in jeder Mail.</p>
     ${w.provider ? `<p>Die Warteliste wird bei ${esc(w.provider)} gespeichert, das in unserem Auftrag arbeitet (Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO). ${w.sender ? `Brevo verschickt die Mails in unserem Auftrag von ${esc(w.sender)}.` : ''}${w.doubleOptIn ? ' Nach der Anmeldung bekommst du eine Mail mit einem Bestätigungslink; erst danach stehst du auf der Liste.' : ''}</p>` : ''}
     <p>${w.deleteBy && !isNaN(new Date(w.deleteBy)) ? `Wir löschen die Warteliste spätestens am ${new Date(w.deleteBy + 'T12:00:00').toLocaleDateString('de-DE')}.` : 'Wir löschen die Warteliste nach Abschluss des Projekts.'}</p>
     <h3>Umfrage</h3><p>Die Umfrage ist freiwillig, anonym und von der Warteliste getrennt.${CONFIG.surveyProvider ? ` Sie läuft über ${esc(CONFIG.surveyProvider)}. Für die Verarbeitung dort gelten zusätzlich die Datenschutzhinweise dieses Anbieters.` : ''}</p>
@@ -1838,7 +1840,7 @@ function openFD(plan, src) {
   else if (plan === 'buch') body = `<p><b>Mit welchen Verlagen wir zusammenarbeiten, steht noch nicht fest.</b></p>
     <p>Pilzlotse ist ein Studienprojekt der Hochschule Karlsruhe. Dein Klick zeigt uns, ob dich die Verbindung von App und Pilzbuch interessiert.</p>`;
   else body = `<p><b>Pilzlotse gibt es noch nicht zum Herunterladen.</b></p>
-    <p>Wir bauen die App gerade als Studienprojekt an der Hochschule Karlsruhe. Trag dich auf die Warteliste ein, dann sagen wir dir Bescheid, sobald du deine erste Tour testen kannst.</p>`;
+    <p>Wir bauen die App gerade als Studienprojekt an der Hochschule Karlsruhe. Ein Release ist derzeit nicht geplant. Trag dich auf die Warteliste ein, dann erfährst du, ob es weitergeht.</p>`;
   body += onList
     ? `<p class="note">Du stehst schon auf der Warteliste – danke!</p><div class="fd-act"><button type="button" class="btn btn-lime" data-close>Schließen</button></div>`
     : `<div class="fd-act"><button type="button" class="btn btn-lime" data-fd-wait>Auf die Warteliste</button><button type="button" class="btn btn-ghost" data-close>Schließen</button></div>`;
